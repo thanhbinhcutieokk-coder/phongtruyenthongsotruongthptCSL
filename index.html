@@ -1,0 +1,2395 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truyền Thống & Lịch Sử Phát Triển - Trường THPT Chuyên Sơn La</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display cho vẻ trang trọng kỷ niệm -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#132A46',
+              900: '#1B3B64',
+              800: '#1D5FAD',
+              700: '#2563EB',
+              200: '#CBDDF5',
+              100: '#E3EEFC',
+              50: '#F2F7FD',
+            },
+            gold: {
+              700: '#9A7008',
+              600: '#B8860B',
+              500: '#D4AF37',
+              400: '#E5C453',
+              200: '#EFE0B9',
+              100: '#FAF4E4',
+            },
+            cream: '#FAF8F5',
+            pastel: '#EDF4FC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 24px rgba(19, 42, 70, 0.06)',
+            card: '0 4px 16px rgba(19, 42, 70, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tùy chỉnh thanh cuộn & hiệu ứng menu đa cấp */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f8f6f0;
+      color: #132A46;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Hình ảnh rõ nét, tươi màu, không bị lớp mờ che phủ */
+    img {
+      opacity: 1 !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .tradition-photo-card {
+      background: #ffffff;
+      border: 1px solid #c3d5e5;
+      border-radius: 1rem;
+      padding: 0.5rem;
+      box-shadow: 0 4px 14px rgba(19, 42, 70, 0.06);
+    }
+
+    .tradition-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background-color: #eef4f7;
+    }
+
+    .tradition-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.05) saturate(1.08);
+      transition: transform 0.3s ease;
+    }
+
+    .tradition-photo-card:hover .tradition-photo-img {
+      transform: scale(1.03);
+    }
+
+    .tradition-diagram-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: contrast(1.05) saturate(1.05);
+    }
+
+    .tradition-caption-bar {
+      margin-top: 0.5rem;
+      padding: 0.375rem 0.5rem;
+      border-radius: 0.5rem;
+      background-color: #eef4f7;
+      color: #132A46;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Dropdown Menu đa cấp khi hover */
+    .nav-item-wrapper {
+      position: relative;
+    }
+    .nav-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 60;
+    }
+    .nav-item-wrapper:hover > .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    /* Submenu cấp 2, 3... mở sang phải */
+    .sub-dropdown-wrapper {
+      position: relative;
+    }
+    .sub-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 70;
+    }
+    .sub-dropdown-wrapper:hover > .sub-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    /* Nút dấu '+' tinh tế ở góc trên nền sáng */
+    .corner-plus-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: #1D5FAD;
+      border: 1.5px solid #D4AF37;
+      box-shadow: 0 3px 10px rgba(19, 42, 70, 0.1);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .corner-plus-btn:hover {
+      background: #1D5FAD;
+      color: #FFFFFF;
+      border-color: #1D5FAD;
+      transform: scale(1.08);
+    }
+
+    /* Họa tiết truyền thống chìm thanh lịch trên nền sáng */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(184, 134, 11, 0.16) 1.2px, transparent 1.2px),
+                        radial-gradient(rgba(29, 95, 173, 0.1) 1.2px, transparent 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* Tôn trọng prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-royal-950 selection:bg-gold-200 selection:text-royal-950">
+
+  <!-- ==================== HEADER & THANH ĐIỀU HƯỚNG SÁNG MỜ KÍNH ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md text-royal-950 shadow-soft border-b-2 border-gold-500/80">
+    <!-- Dải trên cùng: Logo trường + Logo đối tác/kỷ niệm + Công cụ quản trị -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Khối Logo Chính & Logo Phụ (Sub-logos) -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Logo chính của trường với nút '+' tinh tế ở góc -->
+        <div class="relative group shrink-0">
+          <div onclick="navigateTo('home')" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white p-1 border-2 border-gold-500 shadow-sm overflow-hidden flex items-center justify-center cursor-pointer" title="Trang chủ Trường THPT Chuyên Sơn La">
+            <img id="mainLogoImg" src="" alt="Logo Trường THPT Chuyên Sơn La" class="w-full h-full object-contain rounded-full" />
+          </div>
+          <button onclick="openMainLogoModal()" title="Thay đổi Logo chính" class="corner-plus-btn !w-5 !h-5 !text-[10px] absolute -bottom-1 -right-1 opacity-85 group-hover:opacity-100">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+
+        <!-- Tên trường -->
+        <div onclick="navigateTo('home')" class="cursor-pointer">
+          <div class="text-[10px] sm:text-xs uppercase tracking-widest text-gold-600 font-bold">Sở Giáo Dục & Đào Tạo Sơn La</div>
+          <h1 class="font-serif text-base sm:text-xl font-extrabold tracking-wide text-royal-950 leading-tight">
+            TRƯỜNG THPT CHUYÊN SƠN LA
+          </h1>
+          <p class="text-[11px] text-slate-500 font-medium hidden sm:block">Phòng Truyền Thống Số & Kỷ Yếu Phát Triển (1995 – Nay)</p>
+        </div>
+
+        <!-- Khu vực Logo con / Biểu trưng kỷ niệm (Hỗ trợ trên 2 logo con + nút '+') -->
+        <div class="hidden md:flex items-center gap-2 pl-3 ml-2 border-l border-slate-200">
+          <div id="subLogosContainer" class="flex items-center gap-2"></div>
+          <button onclick="openAddSubLogoModal()" title="Thêm biểu trưng / logo phụ" class="corner-plus-btn !w-7 !h-7 !text-xs">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh công cụ quản trị gọn gàng trên nền sáng -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Nút Chế độ Chỉnh sửa -->
+        <button id="toggleEditBtn" onclick="toggleEditMode()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-royal-200 bg-royal-50 hover:bg-royal-100 text-royal-900 flex items-center gap-1.5 transition" title="Bật/Tắt chế độ chỉnh sửa trực tiếp">
+          <i class="fa-solid fa-pen-to-square text-royal-800"></i>
+          <span id="editModeLabel" class="hidden sm:inline">Chỉnh sửa</span>
+        </button>
+
+        <!-- Nút Hoàn tác (Undo) -->
+        <button id="undoBtn" onclick="undoLastAction()" disabled class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 border border-slate-200 flex items-center gap-1.5 transition" title="Quay lại bước trước (Hoàn tác khi lỡ xóa/sửa)">
+          <i class="fa-solid fa-rotate-left text-gold-600"></i>
+          <span class="hidden md:inline">Quay lại</span>
+          <span id="undoCountBadge" class="text-[10px] bg-gold-100 text-gold-700 font-bold px-1.5 py-0.2 rounded-full">0</span>
+        </button>
+
+        <!-- Nút Lưu dữ liệu vào trình duyệt -->
+        <button onclick="saveToLocalStorage(true)" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-royal-800 hover:bg-royal-900 text-white shadow-sm flex items-center gap-1.5 transition" title="Lưu toàn bộ dữ liệu để tắt web mở lại không bị mất">
+          <i class="fa-solid fa-floppy-disk text-gold-400"></i>
+          <span class="hidden sm:inline">Lưu</span>
+        </button>
+
+        <!-- Nút Sao lưu JSON (Xuất/Nhập) -->
+        <div class="relative group">
+          <button class="p-1.5 rounded-xl text-xs bg-white hover:bg-slate-100 border border-slate-200 text-slate-600" title="Tùy chọn sao lưu dữ liệu">
+            <i class="fa-solid fa-ellipsis-vertical px-1"></i>
+          </button>
+          <div class="hidden group-hover:block absolute right-0 mt-1 w-52 bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 text-xs">
+            <button onclick="openAddSubLogoModal()" class="w-full text-left px-3.5 py-2 hover:bg-royal-50 flex items-center gap-2 md:hidden">
+              <i class="fa-solid fa-award text-gold-600"></i> Quản lý Logo phụ
+            </button>
+            <button onclick="exportDataJSON()" class="w-full text-left px-3.5 py-2 hover:bg-royal-50 flex items-center gap-2">
+              <i class="fa-solid fa-download text-royal-800"></i> Xuất file sao lưu (.json)
+            </button>
+            <label class="w-full text-left px-3.5 py-2 hover:bg-royal-50 flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-upload text-royal-800"></i> Nhập file sao lưu (.json)
+              <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+            </label>
+            <div class="border-t border-slate-100 my-1"></div>
+            <button onclick="confirmResetDefault()" class="w-full text-left px-3.5 py-2 hover:bg-red-50 text-red-600 flex items-center gap-2">
+              <i class="fa-solid fa-arrows-rotate"></i> Khôi phục dữ liệu gốc
+            </button>
+          </div>
+        </div>
+
+        <!-- Nút mở Menu Mobile -->
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-royal-50 text-royal-900 border border-royal-200">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh Menu Thư Mục Chính (Desktop - Nền pastel thanh lịch, hover hiện tiêu đề mục con gọn gàng) -->
+    <nav class="hidden lg:block bg-pastel/85 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <ul id="desktopNavMenu" class="flex items-center flex-wrap gap-1.5 py-1.5 text-sm font-medium">
+          <!-- Render động từ JS -->
+        </ul>
+        <!-- Nút '+' tạo thêm thư mục gốc mới -->
+        <button onclick="openFolderModal(null)" title="Thêm thư mục chính mới trên thanh menu" class="corner-plus-btn !w-7 !h-7 !text-[11px] my-1">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu Mobile dạng ngăn kéo sáng gọn gàng -->
+    <div id="mobileNavDrawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 py-3 max-h-[75vh] overflow-y-auto shadow-lg">
+      <div id="mobileNavMenu" class="space-y-1 text-sm"></div>
+      <div class="pt-3 mt-3 border-t border-slate-200 flex justify-between items-center">
+        <span class="text-xs font-medium text-slate-600">Thêm chuyên mục mới:</span>
+        <button onclick="openFolderModal(null)" class="corner-plus-btn !w-7 !h-7 !text-xs">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER THÔNG BÁO CHẾ ĐỘ CHỈNH SỬA ==================== -->
+  <div id="editModeBanner" class="hidden bg-gold-100 border-b border-gold-500/60 text-royal-950 px-4 py-2 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-gold-600 animate-ping"></span>
+        <span><strong>Chế độ Quản trị đang bật:</strong> Bạn có thể sửa tiêu đề, nội dung, thêm/xóa thư mục con, ảnh tư liệu và tệp đính kèm.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="saveToLocalStorage(true)" class="px-3 py-1 rounded-lg bg-royal-800 text-white text-xs font-semibold hover:bg-royal-900">Lưu ngay</button>
+        <button onclick="toggleEditMode()" class="px-3 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs hover:bg-slate-50">Xong</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NỘI DUNG CHÍNH (HOME VIEW HOẶC FOLDER VIEW) ==================== -->
+  <main id="mainContentArea" class="flex-1">
+    <!-- Nội dung được render linh hoạt theo trạng thái currentView ('home' hoặc folderId) -->
+  </main>
+
+  <!-- ==================== FOOTER SÁNG THANH LỊCH ==================== -->
+  <footer class="bg-pastel text-slate-700 border-t-2 border-gold-500/70 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="flex items-center gap-3 mb-3">
+          <img id="footerLogoImg" src="" alt="Logo" class="w-11 h-11 rounded-full bg-white p-0.5 border-2 border-gold-500 object-contain shadow-xs" />
+          <div>
+            <h3 class="font-serif font-extrabold text-royal-950 text-base">TRƯỜNG THPT CHUYÊN SƠN LA</h3>
+            <p class="text-xs font-semibold text-gold-600">Truyền thống – Trí tuệ – Tiên phong – Hội nhập</p>
+          </div>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-600">
+          Không gian lưu trữ điện tử truyền thống, lịch sử hình thành, các thế hệ cán bộ quản lý, giáo viên, học sinh và những thành tích vẻ vang của Trường THPT Chuyên tỉnh Sơn La từ năm 1995 đến nay.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-serif font-bold text-royal-950 uppercase tracking-wider text-xs mb-3">Danh Mục Phòng Truyền Thống</h4>
+        <ul id="footerQuickLinks" class="space-y-1.5 text-xs text-slate-600">
+          <!-- Render động -->
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-serif font-bold text-royal-950 uppercase tracking-wider text-xs mb-3">Thông Tin Liên Hệ & Lưu Trữ</h4>
+        <ul class="space-y-2 text-xs text-slate-600">
+          <li class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-gold-600 mt-0.5"></i> Phường Chiềng Sinh, Thành phố Sơn La, Tỉnh Sơn La</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-globe text-royal-800"></i> Cổng thông tin truyền thống & tư liệu lịch sử nhà trường</li>
+          <li class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-royal-800"></i> Dữ liệu được lưu trữ cục bộ an toàn trên trình duyệt của bạn</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bg-white/70 py-3 text-center text-xs text-slate-500 border-t border-slate-200/80">
+      © Phòng Truyền Thống Số – Trường THPT Chuyên Sơn La.
+    </div>
+  </footer>
+
+  <!-- ==================== HỆ THỐNG MODAL TƯƠNG TÁC (THÊM/SỬA/XEM ẢNH) ==================== -->
+  
+  <!-- 1. Modal Thêm / Sửa Thư Mục (Folder / Nhân vật / Mốc lịch sử) -->
+  <div id="folderModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-royal-900 text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-gold-500">
+        <h3 id="folderModalTitle" class="font-serif font-bold text-base">Thêm Thư Mục Mới</h3>
+        <button onclick="closeModal('folderModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form id="folderForm" onsubmit="handleSaveFolder(event)" class="p-5 space-y-4 text-sm">
+        <input type="hidden" id="folderEditId" />
+        <input type="hidden" id="folderParentId" />
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tên thư mục / Tiêu đề mục / Họ tên nhân vật <span class="text-red-500">*</span></label>
+          <input type="text" id="folderTitleInput" required placeholder="VD: 1.5. Dấu ấn mới hoặc Nhà giáo Nguyễn Văn A..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-royal-800" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Nhãn phụ / Thời gian / Chức vụ</label>
+            <input type="text" id="folderSubtitleInput" placeholder="VD: 1995 – 2011 hoặc Hiệu trưởng" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-royal-800" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Biểu tượng đại diện</label>
+            <select id="folderIconInput" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-royal-800 bg-white">
+              <option value="fa-folder-open">📁 Thư mục tư liệu</option>
+              <option value="fa-landmark">🏛️ Lịch sử / Pháp lý</option>
+              <option value="fa-user-tie">👤 Lãnh đạo / Nhân vật</option>
+              <option value="fa-users">👥 Tổ chuyên môn / Đoàn thể</option>
+              <option value="fa-graduation-cap">🎓 Khóa học / Đào tạo</option>
+              <option value="fa-trophy">🏆 Thành tích / Giải thưởng</option>
+              <option value="fa-medal">🎖️ Huân chương / Danh hiệu</option>
+              <option value="fa-book-open">📖 Sự kiện / Cột mốc</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Ảnh đại diện / Chân dung (Tùy chọn)</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="folderCoverInput" placeholder="Dán URL ảnh hoặc chọn tệp từ máy..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-royal-800" />
+            <label class="px-3 py-2 rounded-xl bg-royal-50 text-royal-900 border border-royal-200 hover:bg-royal-100 cursor-pointer text-xs font-medium shrink-0">
+              <i class="fa-solid fa-upload mr-1"></i> Tải ảnh
+              <input type="file" accept="image/*" onchange="handleFileToInput(event, 'folderCoverInput')" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Nội dung chi tiết / Tiểu sử / Ghi chép</label>
+          <textarea id="folderContentInput" rows="5" placeholder="Nhập thông tin chi tiết, mỗi ý có thể xuống dòng..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-royal-800"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('folderModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-royal-900 text-white font-semibold hover:bg-royal-800">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Modal Thêm Ảnh (Vào Trang chủ, Hero Banner, hoặc Thư mục hiện tại) -->
+  <div id="imageModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-royal-900 text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-gold-500">
+        <h3 id="imageModalTitle" class="font-serif font-bold text-base">Thêm Hình Ảnh Tư Liệu</h3>
+        <button onclick="closeModal('imageModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleSaveImage(event)" class="p-5 space-y-4 text-sm">
+        <input type="hidden" id="imageTargetType" />
+        <input type="hidden" id="imageTargetFolderId" />
+
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Chọn ảnh từ máy tính hoặc nhập liên kết URL <span class="text-red-500">*</span></label>
+          <div class="space-y-2">
+            <label class="flex flex-col items-center justify-center border-2 border-dashed border-royal-300 rounded-xl p-4 bg-royal-50/50 hover:bg-royal-50 cursor-pointer transition">
+              <i class="fa-solid fa-cloud-arrow-up text-2xl text-royal-800 mb-1"></i>
+              <span class="text-xs font-medium text-royal-900">Bấm để chọn file ảnh từ thiết bị</span>
+              <span class="text-[11px] text-slate-500 mt-0.5">(Tự động nén tối ưu để lưu trữ bền vững)</span>
+              <input type="file" accept="image/*" onchange="handleCompressImageUpload(event, 'imageUrlInput', 'imagePreviewBox')" class="hidden" />
+            </label>
+            <input type="text" id="imageUrlInput" required placeholder="Hoặc dán địa chỉ ảnh (https://...)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-royal-800" />
+          </div>
+          <div id="imagePreviewBox" class="hidden mt-2 rounded-xl overflow-hidden border border-slate-200 max-h-40 flex items-center justify-center bg-slate-100"></div>
+        </div>
+
+        <div id="imageCaptionGroup">
+          <label class="block font-semibold text-slate-700 mb-1">Chú thích ảnh (Caption)</label>
+          <input type="text" id="imageCaptionInput" placeholder="VD: Lễ khai giảng năm học đầu tiên 1995..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:border-royal-800" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('imageModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-royal-900 text-white font-semibold hover:bg-royal-800">Xác nhận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Modal Quản lý Logo Con (Trên 2 logo con) -->
+  <div id="subLogoModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-royal-900 text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-gold-500">
+        <h3 class="font-serif font-bold text-base">Biểu Trưng & Logo Phụ (Không giới hạn)</h3>
+        <button onclick="closeModal('subLogoModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div id="subLogoListInModal" class="space-y-2 max-h-44 overflow-y-auto"></div>
+        <form onsubmit="handleAddSubLogo(event)" class="space-y-3 pt-3 border-t border-slate-200">
+          <div class="font-semibold text-royal-900 text-xs uppercase">Thêm logo con mới</div>
+          <input type="text" id="subLogoTitleInput" required placeholder="Tên biểu trưng (VD: Kỷ niệm 30 năm, Huân chương...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+          <div class="flex items-center gap-2">
+            <input type="text" id="subLogoUrlInput" required placeholder="URL ảnh hoặc tải từ máy..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <label class="px-3 py-2 rounded-xl bg-royal-50 text-royal-900 border border-royal-200 cursor-pointer text-xs font-medium shrink-0">
+              <i class="fa-solid fa-upload"></i>
+              <input type="file" accept="image/*" onchange="handleCompressImageUpload(event, 'subLogoUrlInput')" class="hidden" />
+            </label>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-xl bg-royal-900 text-white font-semibold hover:bg-royal-800 text-xs">Thêm Logo Con</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Modal Đính Kèm Tệp (Không giới hạn file) -->
+  <div id="fileAttachModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-royal-900 text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-gold-500">
+        <h3 class="font-serif font-bold text-base">Đính Kèm Tệp Tư Liệu / Văn Bản</h3>
+        <button onclick="closeModal('fileAttachModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleSaveAttachment(event)" class="p-5 space-y-4 text-sm">
+        <input type="hidden" id="attachFolderId" />
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Chọn tệp từ máy tính (PDF, Word, Excel, Ảnh...)</label>
+          <input type="file" id="attachFileRawInput" onchange="handleSelectAttachmentFile(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-royal-50 file:text-royal-900 hover:file:bg-royal-100" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tên hiển thị của tệp <span class="text-red-500">*</span></label>
+          <input type="text" id="attachNameInput" required placeholder="VD: Quyết định thành lập trường số 431/QĐ-TC.pdf" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Hoặc liên kết tải tệp (URL)</label>
+          <input type="text" id="attachUrlInput" placeholder="https://... (Tự động điền nếu tải tệp từ máy)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('fileAttachModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-royal-900 text-white font-semibold hover:bg-royal-800">Đính kèm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Modal Chỉnh Sửa Trang Chủ (Tiêu đề, Giới thiệu) -->
+  <div id="homeEditModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-royal-900 text-white px-5 py-3.5 flex items-center justify-between border-b-2 border-gold-500">
+        <h3 class="font-serif font-bold text-base">Chỉnh Sửa Thông Tin Trang Chủ</h3>
+        <button onclick="closeModal('homeEditModal')" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <form onsubmit="handleSaveHomeInfo(event)" class="p-5 space-y-4 text-sm">
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Dòng tiêu đề nhỏ phía trên (Badge)</label>
+          <input type="text" id="homeBadgeInput" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Tiêu đề chính Banner Hero</label>
+          <input type="text" id="homeTitleInput" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Cột mốc / Khẩu hiệu nổi bật</label>
+          <input type="text" id="homeSubtitleInput" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300" />
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">Lời giới thiệu ngắn trên trang chủ</label>
+          <textarea id="homeIntroInput" rows="4" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="closeModal('homeEditModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600">Hủy</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-royal-900 text-white font-semibold hover:bg-royal-800">Cập nhật</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Lightbox Xem Ảnh Phóng To -->
+  <div id="lightboxModal" onclick="closeModal('lightboxModal')" class="hidden fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4">
+    <button onclick="closeModal('lightboxModal')" class="absolute top-4 right-5 text-white/80 hover:text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+    <img id="lightboxImg" src="" alt="Phóng to" class="max-h-[80vh] max-w-[92vw] rounded-xl shadow-2xl border-2 border-gold-500/60 object-contain" onclick="event.stopPropagation()" />
+    <p id="lightboxCaption" class="mt-3 text-white text-sm text-center max-w-2xl bg-black/50 px-4 py-1.5 rounded-full"></p>
+  </div>
+
+  <!-- 7. Hộp thoại Xác nhận (Thay thế confirm() của trình duyệt) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 mx-auto flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h4 id="confirmModalTitle" class="font-bold text-slate-800 text-base">Xác nhận thao tác</h4>
+      <p id="confirmModalMsg" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-center gap-2 pt-2">
+        <button onclick="closeModal('confirmModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-600 hover:bg-slate-50">Hủy bỏ</button>
+        <button id="confirmModalOkBtn" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-semibold hover:bg-red-700">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Thông báo nổi (Thay thế alert()) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-white text-royal-950 px-4 py-2.5 rounded-xl shadow-xl border-2 border-gold-500 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-royal-800"></i>
+      <span id="toastMessage">Đã lưu thay đổi!</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT XỬ LÝ DỮ LIỆU & GIAO DIỆN ==================== -->
+  <script>
+    const STORAGE_KEY = 'thpt_chuyen_son_la_history_v1';
+
+    // Logo mặc định sắc nét dạng SVG nội tuyến (có thể thay thế bất cứ lúc nào)
+    const DEFAULT_MAIN_LOGO = `data:image/svg+xml;utf8,${encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="#0B3B70" stroke="#D4AF37" stroke-width="4"/>
+        <circle cx="60" cy="60" r="47" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <path d="M35 72 L60 58 L85 72 L60 84 Z" fill="#D4AF37"/>
+        <path d="M40 62 L60 50 L80 62 L60 72 Z" fill="#FFFFFF"/>
+        <polygon points="60,22 64,33 76,33 66,40 70,51 60,44 50,51 54,40 44,33 56,33" fill="#D4AF37"/>
+        <text x="60" y="100" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CHUYÊN SƠN LA</text>
+      </svg>
+    `)}`;
+
+    const DEFAULT_SUB_LOGOS = [
+      {
+        id: 'sublogo-1',
+        title: 'Kỷ niệm 30 năm thành lập (1995 - 2025)',
+        url: `data:image/svg+xml;utf8,${encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#14539A" stroke="#D4AF37" stroke-width="4"/>
+            <text x="50" y="48" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#D4AF37" text-anchor="middle">30</text>
+            <text x="50" y="66" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1995-2025</text>
+          </svg>
+        `)}`
+      },
+      {
+        id: 'sublogo-2',
+        title: 'Huân chương Lao động hạng Ba',
+        url: `data:image/svg+xml;utf8,${encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#062142" stroke="#D4AF37" stroke-width="4"/>
+            <polygon points="50,18 57,38 78,38 61,50 67,70 50,58 33,70 39,50 22,38 43,38" fill="#D4AF37"/>
+            <text x="50" y="84" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">CHUẨN QG</text>
+          </svg>
+        `)}`
+      },
+      {
+        id: 'sublogo-3',
+        title: 'Đoàn TNCS Hồ Chí Minh',
+        url: `data:image/svg+xml;utf8,${encodeURIComponent(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="46" fill="#0B3B70" stroke="#D4AF37" stroke-width="4"/>
+            <circle cx="50" cy="50" r="30" fill="#1D66B8" stroke="#FFFFFF" stroke-width="2"/>
+            <text x="50" y="55" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#D4AF37" text-anchor="middle">ĐOÀN</text>
+          </svg>
+        `)}`
+      }
+    ];
+
+    // Hàm tạo nhanh node nhân vật / mục con có hồ sơ chi tiết
+    function makePersonNode(id, name, roleAndTerm, bioLines, icon = 'fa-user-tie') {
+      return {
+        id,
+        title: name,
+        subtitle: roleAndTerm,
+        icon,
+        coverImage: '',
+        content: bioLines.join('\n'),
+        images: [],
+        attachments: [],
+        children: []
+      };
+    }
+
+    // DỮ LIỆU GỐC ĐẦY ĐỦ 100% CỦA TRƯỜNG THPT CHUYÊN SƠN LA
+    function getInitialData() {
+      return {
+        mainLogo: DEFAULT_MAIN_LOGO,
+        subLogos: DEFAULT_SUB_LOGOS,
+        home: {
+          badge: 'TRANG TRUYỀN THỐNG & LỊCH SỬ PHÁT TRIỂN',
+          title: 'TRƯỜNG THPT CHUYÊN SƠN LA',
+          subtitle: 'HÀNH TRÌNH KIẾN TẠO TRI THỨC & TỎA SÁNG (1995 – NAY)',
+          intro: 'Được thành lập ngày 17/5/1995 theo Quyết định số 431/QĐ-TC của UBND tỉnh Sơn La, Trường THPT Chuyên Sơn La là cái nôi đào tạo nhân tài, bồi dưỡng học sinh giỏi mũi nhọn và chắp cánh ước mơ cho các thế hệ học sinh vùng Tây Bắc Tổ quốc.',
+          heroBg: '',
+          gallery: [
+            {
+              id: 'hg-1',
+              url: 'https://placehold.co/800x500/0B3B70/D4AF37?text=Toan+Canh+Truong+THPT+Chuyen+Son+La',
+              caption: 'Khuôn viên khang trang Trường THPT Chuyên Sơn La tại phường Chiềng Sinh'
+            },
+            {
+              id: 'hg-2',
+              url: 'https://placehold.co/800x500/14539A/FFFFFF?text=Truyen+Thong+Day+Tot+-+Hoc+Tot',
+              caption: 'Tập thể cán bộ, giáo viên và học sinh nhà trường qua các thời kỳ'
+            },
+            {
+              id: 'hg-3',
+              url: 'https://placehold.co/800x500/062142/D4AF37?text=Bang+Vang+Thanh+Tich+Quoc+Te+%26+Quoc+Gia',
+              caption: 'Những tấm huy chương Olympic Quốc tế & Châu Á rạng danh đất học Sơn La'
+            }
+          ]
+        },
+        folders: [
+          // ==================== MỤC 1 ====================
+          {
+            id: 'sec-1',
+            title: '1. Lịch Sử Hình Thành & Phát Triển',
+            subtitle: 'Pháp lý & Các giai đoạn phát triển (1995 – nay)',
+            icon: 'fa-landmark',
+            coverImage: '',
+            content: 'Trải qua chặng đường xây dựng và trưởng thành từ năm 1995 đến nay, Trường THPT Chuyên Sơn La đã không ngừng lớn mạnh về quy mô, cơ sở vật chất và chất lượng giáo dục mũi nhọn, khẳng định vị thế trường trọng điểm chất lượng cao của tỉnh Sơn La.',
+            images: [],
+            attachments: [],
+            children: [
+              {
+                id: 'sec-1-1',
+                title: '1.1. Cơ sở pháp lý',
+                subtitle: 'Các quyết định thành lập & đổi tên trường',
+                icon: 'fa-scale-balanced',
+                coverImage: '',
+                content: '• 17/5/1995: Quyết định số 431/QĐ-TC của UBND tỉnh Sơn La về việc thành lập Trường phổ thông Năng khiếu tỉnh (tiếp nhận của Trường Chuyên Văn – Toán thị xã Sơn La).\n• 10/10/2002: Quyết định số 3072/QĐ-UB của UBND tỉnh Sơn La về việc đổi tên thành Trường THPT Chuyên tỉnh Sơn La.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('sec-1-1-a', 'Quyết định số 431/QĐ-TC (17/5/1995)', 'Thành lập Trường phổ thông Năng khiếu tỉnh', [
+                    'Ngày ban hành: 17/5/1995.',
+                    'Cơ quan ban hành: Ủy ban nhân dân tỉnh Sơn La.',
+                    'Nội dung cốt lõi: Thành lập Trường phổ thông Năng khiếu tỉnh trên cơ sở tiếp nhận Trường Chuyên Văn – Toán thị xã Sơn La, đặt nền móng chính thức cho hệ thống giáo dục chuyên bậc THPT của tỉnh.'
+                  ], 'fa-file-contract'),
+                  makePersonNode('sec-1-1-b', 'Quyết định số 3072/QĐ-UB (10/10/2002)', 'Đổi tên thành Trường THPT Chuyên tỉnh Sơn La', [
+                    'Ngày ban hành: 10/10/2002.',
+                    'Cơ quan ban hành: Ủy ban nhân dân tỉnh Sơn La.',
+                    'Nội dung cốt lõi: Chính thức đổi tên trường thành Trường THPT Chuyên tỉnh Sơn La, chuẩn hóa mô hình trường THPT chuyên theo quy chế của Bộ Giáo dục và Đào tạo.'
+                  ], 'fa-file-signature')
+                ]
+              },
+              {
+                id: 'sec-1-2',
+                title: '1.2. Chặng đường kiến tạo & mở rộng chuyên môn',
+                subtitle: 'Giai đoạn 1995 – 2005',
+                icon: 'fa-seedling',
+                coverImage: '',
+                content: '• Lễ khai giảng đầu tiên: 12 cán bộ, giáo viên, nhân viên; 7 lớp với 145 học sinh (3 lớp 10 tuyển mới, 4 lớp 11 và 12).\n• Mở rộng các lớp chuyên: Tin và Anh (1996); Lí và Hóa (1999); Sinh (2001); Sử và Địa (2002).\n• Giai đoạn năm học 2004 – 2005: 60 cán bộ, giáo viên; 30 lớp với 996 học sinh; đạt chuẩn quốc gia mức độ 1 (năm 2005).',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-1-3',
+                title: '1.3. Khẳng định chất lượng (2006 – 2021)',
+                subtitle: 'Giai đoạn 2006 – 2021',
+                icon: 'fa-award',
+                coverImage: '',
+                content: '• Quy mô: 33 lớp, 900 – 1.100 học sinh, gần 100 cán bộ, giáo viên, nhân viên.\n• Đội ngũ: 61 cán bộ, giáo viên đạt trình độ thạc sĩ.\n• Cơ sở vật chất: Đầu tư xây dựng mới khang trang, hiện đại tại phường Chiềng Sinh, Sơn La.\n• Giao lưu chuyên môn: Tham gia Trại hè Hùng Vương (2007); tham gia Hội các trường THPT chuyên khu vực Duyên hải và Đồng bằng Bắc Bộ (2018).\n• Chuẩn quốc gia: Đạt chuẩn quốc gia mức độ 2 (năm 2016 và năm 2022).',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-1-4',
+                title: '1.4. Vững bước đổi mới và hội nhập',
+                subtitle: 'Giai đoạn hiện nay & tầm nhìn tương lai',
+                icon: 'fa-rocket',
+                coverImage: '',
+                content: '• Định hướng phát triển: Đẩy mạnh chuyển đổi số toàn diện trong quản lý và dạy học; triển khai hiệu quả Chương trình Giáo dục phổ thông 2018; xây dựng mô hình trường học thông minh, hạnh phúc.\n• Mục tiêu: Giữ vững vị thế trường chất lượng cao, tiên phong đổi mới sáng tạo và hội nhập quốc tế.',
+                images: [],
+                attachments: [],
+                children: []
+              }
+            ]
+          },
+
+          // ==================== MỤC 2 ====================
+          {
+            id: 'sec-2',
+            title: '2. Cơ Cấu Tổ Chức & Lãnh Đạo',
+            subtitle: 'Ban Giám hiệu, Đoàn thể & 09 Tổ chuyên môn',
+            icon: 'fa-sitemap',
+            coverImage: '',
+            content: 'Hệ thống tổ chức Đảng, Ban Giám hiệu, các đoàn thể và các tổ chuyên môn nghiệp vụ qua các thời kỳ đã đoàn kết, tâm huyết, dẫn dắt nhà trường vượt qua mọi khó khăn để lập nên những thành tích xuất sắc.',
+            images: [],
+            attachments: [],
+            children: [
+              {
+                id: 'sec-2-1',
+                title: '2.1. Các thế hệ Hiệu trưởng',
+                subtitle: 'Từ năm 1995 đến nay',
+                icon: 'fa-user-tie',
+                coverImage: '',
+                content: '• 1995 – 2011: Nhà giáo Trần Hữu Chiến.\n• 2011 – 2015: Nhà giáo Cầm Duy Thịnh.\n• 2015 – 2023: NGƯT Trần La Giang.\n• 2023 – nay: Nhà giáo Phạm Thị Thuận.\n\n(Bấm vào tên từng Hiệu trưởng bên dưới để xem hồ sơ chi tiết và cập nhật ảnh chân dung)',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('ht-1', 'Nhà giáo Trần Hữu Chiến', 'Hiệu trưởng (1995 – 2011)', ['Chức vụ: Hiệu trưởng đầu tiên của Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 1995 – 2011.', 'Đóng góp tiêu biểu: Đặt nền móng xây dựng tổ chức bộ máy, phát triển đội ngũ và mở rộng các lớp chuyên trong 16 năm đầu thành lập.']),
+                  makePersonNode('ht-2', 'Nhà giáo Cầm Duy Thịnh', 'Hiệu trưởng (2011 – 2015)', ['Chức vụ: Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 2011 – 2015.', 'Kiêm nhiệm: Chủ tịch Hội Khuyến học nhà trường (11/2012 – 10/2015).']),
+                  makePersonNode('ht-3', 'NGƯT Trần La Giang', 'Hiệu trưởng (2015 – 2023)', ['Danh hiệu: Nhà giáo Ưu tú (phong tặng năm 2014).', 'Chức vụ: Hiệu trưởng (2015 – 2023), Bí thư Đảng bộ (6/2015 – 9/2023).', 'Quá trình công tác: Từng đảm nhiệm Phó Hiệu trưởng, Chủ tịch Công đoàn, Chủ tịch Hội Khuyến học trường.']),
+                  makePersonNode('ht-4', 'Nhà giáo Phạm Thị Thuận', 'Hiệu trưởng (2023 – nay)', ['Chức vụ: Hiệu trưởng Trường THPT Chuyên Sơn La (từ năm 2023 đến nay).', 'Kiêm nhiệm: Bí thư Đảng bộ nhà trường (từ 4/2024 – nay), Chủ tịch Hội Khuyến học trường (từ 02/2024 – nay).'])
+                ]
+              },
+              {
+                id: 'sec-2-2',
+                title: '2.2. Các thế hệ Phó Hiệu trưởng',
+                subtitle: 'Từ năm 1995 đến nay',
+                icon: 'fa-user-tie',
+                coverImage: '',
+                content: '• 1995 – 2012: Nhà giáo Phạm Thị Tho.\n• 1995 – 2017: Nhà giáo Hà Văn Vũ.\n• 2003 – 2004: Nhà giáo Nguyễn Ngọc Hà.\n• 2005 – 2010: Nhà giáo Đàm Thị Ánh Tuyết.\n• 2014 – 12/2015: NGƯT Trần La Giang.\n• 2014 – nay: Nhà giáo Nguyễn Bình Long.\n• 2019 – nay: Nhà giáo Trần Doãn Quyết.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('pht-1', 'Nhà giáo Phạm Thị Tho', 'Phó Hiệu trưởng (1995 – 2012)', ['Chức vụ: Phó Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 1995 – 2012.']),
+                  makePersonNode('pht-2', 'Nhà giáo Hà Văn Vũ', 'Phó Hiệu trưởng (1995 – 2017)', ['Chức vụ: Phó Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 1995 – 2017.', 'Kiêm nhiệm: Bí thư Chi bộ (6/2000 – 10/2006), Bí thư Đảng bộ (10/2006 – 5/2015), Chủ tịch Công đoàn (1995 – 1997).']),
+                  makePersonNode('pht-3', 'Nhà giáo Nguyễn Ngọc Hà', 'Phó Hiệu trưởng (2003 – 2004)', ['Chức vụ: Phó Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 2003 – 2004.']),
+                  makePersonNode('pht-4', 'Nhà giáo Đàm Thị Ánh Tuyết', 'Phó Hiệu trưởng (2005 – 2010)', ['Chức vụ: Phó Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 2005 – 2010.']),
+                  makePersonNode('pht-5', 'NGƯT Trần La Giang', 'Phó Hiệu trưởng (2014 – 12/2015)', ['Chức vụ: Phó Hiệu trưởng (2014 – 12/2015), sau đó giữ chức vụ Hiệu trưởng (2015 – 2023).', 'Được phong tặng danh hiệu Nhà giáo Ưu tú năm 2014.']),
+                  makePersonNode('pht-6', 'Nhà giáo Nguyễn Bình Long', 'Phó Hiệu trưởng (2014 – nay)', ['Chức vụ: Phó Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 2014 – nay.']),
+                  makePersonNode('pht-7', 'Nhà giáo Trần Doãn Quyết', 'Phó Hiệu trưởng (2019 – nay)', ['Chức vụ: Phó Hiệu trưởng Trường THPT Chuyên Sơn La.', 'Nhiệm kỳ: 2019 – nay.'])
+                ]
+              },
+              {
+                id: 'sec-2-3',
+                title: '2.3. Bí thư Đảng bộ qua các thời kỳ',
+                subtitle: 'Tổ chức cơ sở Đảng nhà trường',
+                icon: 'fa-star',
+                coverImage: '',
+                content: '• Đ/c Hà Văn Vũ: Bí thư Chi bộ (6/2000 – 10/2006), Bí thư Đảng bộ (10/2006 – 5/2015).\n• Đ/c Trần La Giang: Bí thư Đảng bộ (6/2015 – 9/2023).\n• Đ/c Phạm Thị Thuận: Bí thư Đảng bộ (4/2024 – nay).',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('bt-1', 'Đ/c Hà Văn Vũ', 'Bí thư Chi bộ (6/2000–10/2006), Bí thư Đảng bộ (10/2006–5/2015)', ['Lãnh đạo công tác xây dựng Đảng trong suốt 15 năm từ mô hình Chi bộ phát triển lên Đảng bộ cơ sở.']),
+                  makePersonNode('bt-2', 'Đ/c Trần La Giang', 'Bí thư Đảng bộ (6/2015 – 9/2023)', ['Bí thư Đảng bộ Trường THPT Chuyên Sơn La giai đoạn 6/2015 – 9/2023.']),
+                  makePersonNode('bt-3', 'Đ/c Phạm Thị Thuận', 'Bí thư Đảng bộ (4/2024 – nay)', ['Bí thư Đảng bộ Trường THPT Chuyên Sơn La từ tháng 4/2024 đến nay.'])
+                ]
+              },
+              {
+                id: 'sec-2-4',
+                title: '2.4. Chủ tịch Công đoàn qua các thời kỳ',
+                subtitle: 'Tổ chức Công đoàn cơ sở (1995 – 2025)',
+                icon: 'fa-handshake',
+                coverImage: '',
+                content: '• 1995 – 1997: Nhà giáo Hà Văn Vũ.\n• 1997 – 2003: Nhà giáo Nguyễn Ngọc Hà.\n• 2003 – 2005: Nhà giáo Đặng Thị Hồng Vinh.\n• 2005 – 2007 và 2012 – 2015: Nhà giáo Trần La Giang.\n• 2007 – 2012 và 2018 – 2023: Nhà giáo Nguyễn Thúy Hà.\n• 2015 – 2018: Nhà giáo Lường Thị Khuê Nương.\n• 2023 – 2025: Nhà giáo Nguyễn Phi Hùng.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('cd-1', 'Nhà giáo Hà Văn Vũ', 'Chủ tịch Công đoàn (1995 – 1997)', ['Chủ tịch Công đoàn trường nhiệm kỳ 1995 – 1997.']),
+                  makePersonNode('cd-2', 'Nhà giáo Nguyễn Ngọc Hà', 'Chủ tịch Công đoàn (1997 – 2003)', ['Chủ tịch Công đoàn trường nhiệm kỳ 1997 – 2003.']),
+                  makePersonNode('cd-3', 'Nhà giáo Đặng Thị Hồng Vinh', 'Chủ tịch Công đoàn (2003 – 2005)', ['Chủ tịch Công đoàn trường nhiệm kỳ 2003 – 2005.']),
+                  makePersonNode('cd-4', 'Nhà giáo Trần La Giang', 'Chủ tịch Công đoàn (2005–2007 & 2012–2015)', ['Chủ tịch Công đoàn trường các giai đoạn 2005 – 2007 và 2012 – 2015.']),
+                  makePersonNode('cd-5', 'Nhà giáo Nguyễn Thúy Hà', 'Chủ tịch Công đoàn (2007–2012 & 2018–2023)', ['Chủ tịch Công đoàn trường các giai đoạn 2007 – 2012 và 2018 – 2023.']),
+                  makePersonNode('cd-6', 'Nhà giáo Lường Thị Khuê Nương', 'Chủ tịch Công đoàn (2015 – 2018)', ['Chủ tịch Công đoàn trường giai đoạn 2015 – 2018.']),
+                  makePersonNode('cd-7', 'Nhà giáo Nguyễn Phi Hùng', 'Chủ tịch Công đoàn (2023 – 2025)', ['Chủ tịch Công đoàn trường giai đoạn 2023 – 2025.'])
+                ]
+              },
+              {
+                id: 'sec-2-5',
+                title: '2.5. Bí thư Đoàn Thanh niên qua các thời kỳ',
+                subtitle: '12 nhiệm kỳ Bí thư Đoàn trường (1995 – nay)',
+                icon: 'fa-fire-flame-curved',
+                coverImage: '',
+                content: '• 1995 – 1996: Thầy Nguyễn Hoài Thanh.\n• 1996 – 1997: Thầy Nguyễn Ngọc Hà.\n• 1998 – 2001: Thầy Ngô Quang Tuấn.\n• 2001 – 2002: Cô Phạm Thị Thanh Hà.\n• 2002 – 2003: Cô Nguyễn Quý Sửu.\n• 2004 – 2006: Thầy Hà Huy Khánh.\n• 2006 – 2009: Thầy Nguyễn Bình Long.\n• 2009 – 2011: Thầy Đoàn Văn Thắng.\n• 2011 – 2019: Thầy Trần Doãn Quyết.\n• 2019 – 2022: Cô Nguyễn Thanh Bình.\n• 2022 – 2024: Cô Cà Hoa Ban.\n• 2024 – nay: Thầy Nguyễn Quốc Định.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('dt-1', 'Thầy Nguyễn Hoài Thanh', 'Bí thư Đoàn trường (1995 – 1996)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 1995 – 1996.']),
+                  makePersonNode('dt-2', 'Thầy Nguyễn Ngọc Hà', 'Bí thư Đoàn trường (1996 – 1997)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 1996 – 1997.']),
+                  makePersonNode('dt-3', 'Thầy Ngô Quang Tuấn', 'Bí thư Đoàn trường (1998 – 2001)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 1998 – 2001.']),
+                  makePersonNode('dt-4', 'Cô Phạm Thị Thanh Hà', 'Bí thư Đoàn trường (2001 – 2002)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2001 – 2002.']),
+                  makePersonNode('dt-5', 'Cô Nguyễn Quý Sửu', 'Bí thư Đoàn trường (2002 – 2003)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2002 – 2003.']),
+                  makePersonNode('dt-6', 'Thầy Hà Huy Khánh', 'Bí thư Đoàn trường (2004 – 2006)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2004 – 2006.']),
+                  makePersonNode('dt-7', 'Thầy Nguyễn Bình Long', 'Bí thư Đoàn trường (2006 – 2009)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2006 – 2009.']),
+                  makePersonNode('dt-8', 'Thầy Đoàn Văn Thắng', 'Bí thư Đoàn trường (2009 – 2011)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2009 – 2011.']),
+                  makePersonNode('dt-9', 'Thầy Trần Doãn Quyết', 'Bí thư Đoàn trường (2011 – 2019)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2011 – 2019.']),
+                  makePersonNode('dt-10', 'Cô Nguyễn Thanh Bình', 'Bí thư Đoàn trường (2019 – 2022)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2019 – 2022.']),
+                  makePersonNode('dt-11', 'Cô Cà Hoa Ban', 'Bí thư Đoàn trường (2022 – 2024)', ['Bí thư Đoàn TNCS Hồ Chí Minh nhiệm kỳ 2022 – 2024.']),
+                  makePersonNode('dt-12', 'Thầy Nguyễn Quốc Định', 'Bí thư Đoàn trường (2024 – nay)', ['Bí thư Đoàn TNCS Hồ Chí Minh từ năm 2024 đến nay.'])
+                ]
+              },
+              {
+                id: 'sec-2-6',
+                title: '2.6. Chủ tịch Hội Khuyến học qua các thời kỳ',
+                subtitle: 'Công tác khuyến học, khuyến tài (2012 – nay)',
+                icon: 'fa-hand-holding-heart',
+                coverImage: '',
+                content: '• 11/2012 – 10/2015: Nhà giáo Cầm Duy Thịnh.\n• 12/2015 – 09/2023: NGƯT Trần La Giang.\n• 02/2024 – nay: Nhà giáo Phạm Thị Thuận.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('kh-1', 'Nhà giáo Cầm Duy Thịnh', 'Chủ tịch Hội Khuyến học (11/2012 – 10/2015)', ['Chủ tịch Hội Khuyến học Trường THPT Chuyên Sơn La giai đoạn 11/2012 – 10/2015.']),
+                  makePersonNode('kh-2', 'NGƯT Trần La Giang', 'Chủ tịch Hội Khuyến học (12/2015 – 09/2023)', ['Chủ tịch Hội Khuyến học Trường THPT Chuyên Sơn La giai đoạn 12/2015 – 09/2023.']),
+                  makePersonNode('kh-3', 'Nhà giáo Phạm Thị Thuận', 'Chủ tịch Hội Khuyến học (02/2024 – nay)', ['Chủ tịch Hội Khuyến học Trường THPT Chuyên Sơn La từ 02/2024 đến nay.'])
+                ]
+              },
+              {
+                id: 'sec-2-7',
+                title: '2.7. Cơ cấu tổ chức hiện tại (2024 – 2025 – nay)',
+                subtitle: '103 CBGVNV — 09 Tổ chuyên môn nghiệp vụ',
+                icon: 'fa-users',
+                coverImage: '',
+                content: 'Tổng quy mô: 103 cán bộ, giáo viên, nhân viên; chia thành 09 tổ chuyên môn nghiệp vụ:\n1. Tổ Toán – Tin (20 thành viên): Tổ trưởng Cô Nguyễn Thúy Hà; Tổ phó Cô Trương Thị Tiến, Thầy Lưu Thế Dũng.\n2. Tổ Văn – Thư viện (13 thành viên): Tổ trưởng Cô Tạ Thị Cẩm; Tổ phó Cô Phùng Thị Bích Hạnh, Cô Đỗ Thị Dung.\n3. Tổ Tiếng Anh – Âm nhạc (12 thành viên): Tổ trưởng Thầy Hà Huy Khánh; Tổ phó Cô Nguyễn Thị Thu Hiền, Cô Bùi Minh Huyền.\n4. Tổ Lí – Thiết bị (9 thành viên): Tổ trưởng Thầy Ngô Quang Tuấn; Tổ phó Cô Nguyễn Thị Đào.\n5. Tổ Hóa – Thiết bị (10 thành viên): Tổ trưởng Thầy Trần Anh Tuấn; Tổ phó Cô Lê Thị Thu Hà.\n6. Tổ Sinh – Công nghệ (8 thành viên): Tổ trưởng Cô Phạm Thị Minh Thảo; Tổ phó Thầy Đoàn Văn Thắng.\n7. Tổ Sử – Địa (10 thành viên): Tổ trưởng Cô Phạm Thị Thúy; Tổ phó Cô Cầm Thị Dương Thúy, Thầy Lù Văn Thành.\n8. Tổ Giáo dục thể chất – QPAN (7 thành viên): Tổ trưởng Thầy Bùi Văn Định; Tổ phó Cô Lương Thị Hiên.\n9. Tổ Văn phòng – GDKT&PL (14 thành viên): Tổ trưởng Thầy Nguyễn Cao Dư; Tổ phó Cô Nguyễn Thị Minh Hải.',
+                images: [],
+                attachments: [],
+                children: [
+                  {
+                    id: 'to-1',
+                    title: 'Tổ Toán – Tin (20 thành viên)',
+                    subtitle: 'Tổ trưởng: Cô Nguyễn Thúy Hà',
+                    icon: 'fa-calculator',
+                    coverImage: '',
+                    content: '• Quy mô: 20 thành viên.\n• Tổ trưởng: Cô Nguyễn Thúy Hà.\n• Tổ phó: Cô Trương Thị Tiến, Thầy Lưu Thế Dũng.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-1-tt', 'Cô Nguyễn Thúy Hà', 'Tổ trưởng Tổ Toán – Tin', ['Chức vụ hiện tại: Tổ trưởng Tổ Toán – Tin.', 'Từng giữ chức vụ Chủ tịch Công đoàn trường (2007–2012 và 2018–2023).']),
+                      makePersonNode('to-1-tp1', 'Cô Trương Thị Tiến', 'Tổ phó Tổ Toán – Tin', ['Chức vụ hiện tại: Tổ phó Tổ Toán – Tin.']),
+                      makePersonNode('to-1-tp2', 'Thầy Lưu Thế Dũng', 'Tổ phó Tổ Toán – Tin', ['Chức vụ hiện tại: Tổ phó Tổ Toán – Tin.'])
+                    ]
+                  },
+                  {
+                    id: 'to-2',
+                    title: 'Tổ Văn – Thư viện (13 thành viên)',
+                    subtitle: 'Tổ trưởng: Cô Tạ Thị Cẩm',
+                    icon: 'fa-book',
+                    coverImage: '',
+                    content: '• Quy mô: 13 thành viên.\n• Tổ trưởng: Cô Tạ Thị Cẩm.\n• Tổ phó: Cô Phùng Thị Bích Hạnh, Cô Đỗ Thị Dung.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-2-tt', 'Cô Tạ Thị Cẩm', 'Tổ trưởng Tổ Văn – Thư viện', ['Chức vụ hiện tại: Tổ trưởng Tổ Văn – Thư viện.']),
+                      makePersonNode('to-2-tp1', 'Cô Phùng Thị Bích Hạnh', 'Tổ phó Tổ Văn – Thư viện', ['Chức vụ hiện tại: Tổ phó Tổ Văn – Thư viện.']),
+                      makePersonNode('to-2-tp2', 'Cô Đỗ Thị Dung', 'Tổ phó Tổ Văn – Thư viện', ['Chức vụ hiện tại: Tổ phó Tổ Văn – Thư viện.'])
+                    ]
+                  },
+                  {
+                    id: 'to-3',
+                    title: 'Tổ Tiếng Anh – Âm nhạc (12 thành viên)',
+                    subtitle: 'Tổ trưởng: Thầy Hà Huy Khánh',
+                    icon: 'fa-language',
+                    coverImage: '',
+                    content: '• Quy mô: 12 thành viên.\n• Tổ trưởng: Thầy Hà Huy Khánh.\n• Tổ phó: Cô Nguyễn Thị Thu Hiền, Cô Bùi Minh Huyền.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-3-tt', 'Thầy Hà Huy Khánh', 'Tổ trưởng Tổ Tiếng Anh – Âm nhạc', ['Chức vụ hiện tại: Tổ trưởng Tổ Tiếng Anh – Âm nhạc.', 'Từng giữ chức vụ Bí thư Đoàn trường (2004 – 2006).']),
+                      makePersonNode('to-3-tp1', 'Cô Nguyễn Thị Thu Hiền', 'Tổ phó Tổ Tiếng Anh – Âm nhạc', ['Chức vụ hiện tại: Tổ phó Tổ Tiếng Anh – Âm nhạc.']),
+                      makePersonNode('to-3-tp2', 'Cô Bùi Minh Huyền', 'Tổ phó Tổ Tiếng Anh – Âm nhạc', ['Chức vụ hiện tại: Tổ phó Tổ Tiếng Anh – Âm nhạc.'])
+                    ]
+                  },
+                  {
+                    id: 'to-4',
+                    title: 'Tổ Lí – Thiết bị (9 thành viên)',
+                    subtitle: 'Tổ trưởng: Thầy Ngô Quang Tuấn',
+                    icon: 'fa-atom',
+                    coverImage: '',
+                    content: '• Quy mô: 9 thành viên.\n• Tổ trưởng: Thầy Ngô Quang Tuấn.\n• Tổ phó: Cô Nguyễn Thị Đào.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-4-tt', 'Thầy Ngô Quang Tuấn', 'Tổ trưởng Tổ Lí – Thiết bị (NGƯT)', ['Danh hiệu: Nhà giáo Ưu tú (phong tặng năm 2021).', 'Chức vụ hiện tại: Tổ trưởng Tổ Lí – Thiết bị.', 'Từng giữ chức vụ Bí thư Đoàn trường (1998 – 2001).']),
+                      makePersonNode('to-4-tp1', 'Cô Nguyễn Thị Đào', 'Tổ phó Tổ Lí – Thiết bị', ['Chức vụ hiện tại: Tổ phó Tổ Lí – Thiết bị.'])
+                    ]
+                  },
+                  {
+                    id: 'to-5',
+                    title: 'Tổ Hóa – Thiết bị (10 thành viên)',
+                    subtitle: 'Tổ trưởng: Thầy Trần Anh Tuấn',
+                    icon: 'fa-flask',
+                    coverImage: '',
+                    content: '• Quy mô: 10 thành viên.\n• Tổ trưởng: Thầy Trần Anh Tuấn.\n• Tổ phó: Cô Lê Thị Thu Hà.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-5-tt', 'Thầy Trần Anh Tuấn', 'Tổ trưởng Tổ Hóa – Thiết bị', ['Chức vụ hiện tại: Tổ trưởng Tổ Hóa – Thiết bị.']),
+                      makePersonNode('to-5-tp1', 'Cô Lê Thị Thu Hà', 'Tổ phó Tổ Hóa – Thiết bị', ['Chức vụ hiện tại: Tổ phó Tổ Hóa – Thiết bị.'])
+                    ]
+                  },
+                  {
+                    id: 'to-6',
+                    title: 'Tổ Sinh – Công nghệ (8 thành viên)',
+                    subtitle: 'Tổ trưởng: Cô Phạm Thị Minh Thảo',
+                    icon: 'fa-dna',
+                    coverImage: '',
+                    content: '• Quy mô: 8 thành viên.\n• Tổ trưởng: Cô Phạm Thị Minh Thảo.\n• Tổ phó: Thầy Đoàn Văn Thắng.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-6-tt', 'Cô Phạm Thị Minh Thảo', 'Tổ trưởng Tổ Sinh – Công nghệ', ['Chức vụ hiện tại: Tổ trưởng Tổ Sinh – Công nghệ.']),
+                      makePersonNode('to-6-tp1', 'Thầy Đoàn Văn Thắng', 'Tổ phó Tổ Sinh – Công nghệ', ['Chức vụ hiện tại: Tổ phó Tổ Sinh – Công nghệ.', 'Từng giữ chức vụ Bí thư Đoàn trường (2009 – 2011).'])
+                    ]
+                  },
+                  {
+                    id: 'to-7',
+                    title: 'Tổ Sử – Địa (10 thành viên)',
+                    subtitle: 'Tổ trưởng: Cô Phạm Thị Thúy',
+                    icon: 'fa-earth-asia',
+                    coverImage: '',
+                    content: '• Quy mô: 10 thành viên.\n• Tổ trưởng: Cô Phạm Thị Thúy.\n• Tổ phó: Cô Cầm Thị Dương Thúy, Thầy Lù Văn Thành.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-7-tt', 'Cô Phạm Thị Thúy', 'Tổ trưởng Tổ Sử – Địa', ['Chức vụ hiện tại: Tổ trưởng Tổ Sử – Địa.']),
+                      makePersonNode('to-7-tp1', 'Cô Cầm Thị Dương Thúy', 'Tổ phó Tổ Sử – Địa', ['Chức vụ hiện tại: Tổ phó Tổ Sử – Địa.']),
+                      makePersonNode('to-7-tp2', 'Thầy Lù Văn Thành', 'Tổ phó Tổ Sử – Địa', ['Chức vụ hiện tại: Tổ phó Tổ Sử – Địa.'])
+                    ]
+                  },
+                  {
+                    id: 'to-8',
+                    title: 'Tổ Giáo dục thể chất – QPAN (7 thành viên)',
+                    subtitle: 'Tổ trưởng: Thầy Bùi Văn Định',
+                    icon: 'fa-person-running',
+                    coverImage: '',
+                    content: '• Quy mô: 7 thành viên.\n• Tổ trưởng: Thầy Bùi Văn Định.\n• Tổ phó: Cô Lương Thị Hiên.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-8-tt', 'Thầy Bùi Văn Định', 'Tổ trưởng Tổ GDTC – QPAN', ['Chức vụ hiện tại: Tổ trưởng Tổ Giáo dục thể chất – QPAN.']),
+                      makePersonNode('to-8-tp1', 'Cô Lương Thị Hiên', 'Tổ phó Tổ GDTC – QPAN', ['Chức vụ hiện tại: Tổ phó Tổ Giáo dục thể chất – QPAN.'])
+                    ]
+                  },
+                  {
+                    id: 'to-9',
+                    title: 'Tổ Văn phòng – GDKT&PL (14 thành viên)',
+                    subtitle: 'Tổ trưởng: Thầy Nguyễn Cao Dư',
+                    icon: 'fa-building-user',
+                    coverImage: '',
+                    content: '• Quy mô: 14 thành viên.\n• Tổ trưởng: Thầy Nguyễn Cao Dư.\n• Tổ phó: Cô Nguyễn Thị Minh Hải.',
+                    images: [], attachments: [],
+                    children: [
+                      makePersonNode('to-9-tt', 'Thầy Nguyễn Cao Dư', 'Tổ trưởng Tổ Văn phòng – GDKT&PL', ['Chức vụ hiện tại: Tổ trưởng Tổ Văn phòng – GDKT&PL.']),
+                      makePersonNode('to-9-tp1', 'Cô Nguyễn Thị Minh Hải', 'Tổ phó Tổ Văn phòng – GDKT&PL', ['Chức vụ hiện tại: Tổ phó Tổ Văn phòng – GDKT&PL.'])
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+
+          // ==================== MỤC 3 ====================
+          {
+            id: 'sec-3',
+            title: '3. Quy Mô & Các Khóa Học',
+            subtitle: '34 Khóa học (1992 – 2028)',
+            icon: 'fa-graduation-cap',
+            coverImage: '',
+            content: 'Trải qua 34 khóa đào tạo liên tục từ Khóa 1 (niên khóa 1992 – 1995) đến Khóa 34 (niên khóa 2025 – 2028), quy mô tuyển sinh và đào tạo của nhà trường không ngừng phát triển từ 26 học sinh khóa đầu tiên lên tới 384 học sinh mỗi khóa với đầy đủ các lớp chuyên khoa học tự nhiên, khoa học xã hội và ngoại ngữ.',
+            images: [],
+            attachments: [],
+            children: [
+              {
+                id: 'sec-3-1',
+                title: '3.1. Giai đoạn đầu & mở rộng ban đầu (Khóa 1 – Khóa 10: 1992 – 2004)',
+                subtitle: 'Từ 26 học sinh lên 297 học sinh/khóa',
+                icon: 'fa-layer-group',
+                coverImage: '',
+                content: '• Khóa 1 (1992 – 1995): Văn Toán — 26 học sinh.\n• Khóa 2 (1993 – 1996): Toán, Văn — 41 học sinh.\n• Khóa 3 (1994 – 1997): Toán, Văn — 42 học sinh.\n• Khóa 4 (1995 – 1998): Toán 1, Toán 2, Văn — 61 học sinh.\n• Khóa 5 (1996 – 1999): Toán, Tin, Văn, Anh — 85 học sinh.\n• Khóa 6 (1997 – 2000): Toán 1, Toán 2, Toán 3, Văn — 106 học sinh.\n• Khóa 7 (1998 – 2001): Toán 1, Toán 2, Toán 3, Toán 4, Văn — 139 học sinh.\n• Khóa 8 (1999 – 2002): Toán 1, Toán 2, Toán 3, Lí - Hóa, Văn - Anh, A1, A2 — 247 học sinh.\n• Khóa 9 (2000 – 2003): Toán 1, Toán 2, Toán 3, Lí, Hóa, Sinh, Văn, A1, A2 — 297 học sinh.\n• Khóa 10 (2001 – 2004): Toán 1, Toán 2, Toán 3, Lí, Hóa, Sinh, Văn — 252 học sinh.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('k-1', 'Khóa 1 (1992 – 1995)', '26 học sinh | Chuyên Văn Toán', ['Niên khóa: 1992 – 1995', 'Hệ lớp: Văn Toán', 'Sĩ số: 26 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-2', 'Khóa 2 (1993 – 1996)', '41 học sinh | Chuyên Toán, Văn', ['Niên khóa: 1993 – 1996', 'Hệ lớp: Toán, Văn', 'Sĩ số: 41 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-3', 'Khóa 3 (1994 – 1997)', '42 học sinh | Chuyên Toán, Văn', ['Niên khóa: 1994 – 1997', 'Hệ lớp: Toán, Văn', 'Sĩ số: 42 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-4', 'Khóa 4 (1995 – 1998)', '61 học sinh | Toán 1, Toán 2, Văn', ['Niên khóa: 1995 – 1998', 'Hệ lớp: Toán 1, Toán 2, Văn', 'Sĩ số: 61 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-5', 'Khóa 5 (1996 – 1999)', '85 học sinh | Toán, Tin, Văn, Anh', ['Niên khóa: 1996 – 1999', 'Hệ lớp: Toán, Tin, Văn, Anh', 'Sĩ số: 85 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-6', 'Khóa 6 (1997 – 2000)', '106 học sinh | Toán 1, Toán 2, Toán 3, Văn', ['Niên khóa: 1997 – 2000', 'Hệ lớp: Toán 1, Toán 2, Toán 3, Văn', 'Sĩ số: 106 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-7', 'Khóa 7 (1998 – 2001)', '139 học sinh | Toán 1, 2, 3, 4, Văn', ['Niên khóa: 1998 – 2001', 'Hệ lớp: Toán 1, Toán 2, Toán 3, Toán 4, Văn', 'Sĩ số: 139 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-8', 'Khóa 8 (1999 – 2002)', '247 học sinh | Đa dạng môn chuyên', ['Niên khóa: 1999 – 2002', 'Hệ lớp: Toán 1, Toán 2, Toán 3, Lí - Hóa, Văn - Anh, A1, A2', 'Sĩ số: 247 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-9', 'Khóa 9 (2000 – 2003)', '297 học sinh | 9 lớp chuyên & cận chuyên', ['Niên khóa: 2000 – 2003', 'Hệ lớp: Toán 1, Toán 2, Toán 3, Lí, Hóa, Sinh, Văn, A1, A2', 'Sĩ số: 297 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-10', 'Khóa 10 (2001 – 2004)', '252 học sinh | Toán 1, 2, 3, Lí, Hóa, Sinh, Văn', ['Niên khóa: 2001 – 2004', 'Hệ lớp: Toán 1, Toán 2, Toán 3, Lí, Hóa, Sinh, Văn', 'Sĩ số: 252 học sinh'], 'fa-user-graduate')
+                ]
+              },
+              {
+                id: 'sec-3-2',
+                title: '3.2. Giai đoạn ổn định & đa dạng tổ hợp (Khóa 11 – Khóa 24: 2002 – 2018)',
+                subtitle: 'Quy mô ổn định từ 278 đến 336 học sinh/khóa',
+                icon: 'fa-layer-group',
+                coverImage: '',
+                content: '• Khóa 11 (2002 – 2005): 308 học sinh.\n• Khóa 12 (2003 – 2006): 317 học sinh.\n• Khóa 13 (2004 – 2007): 336 học sinh.\n• Khóa 14 (2005 – 2008): 322 học sinh.\n• Khóa 15 (2006 – 2009): 288 học sinh.\n• Khóa 16 (2007 – 2010): 291 học sinh.\n• Khóa 17 (2008 – 2011): 312 học sinh.\n• Khóa 18 (2009 – 2012): 278 học sinh.\n• Khóa 19 (2010 – 2013): 305 học sinh.\n• Khóa 20 (2011 – 2014): 314 học sinh.\n• Khóa 21 (2012 – 2015): 322 học sinh.\n• Khóa 22 (2013 – 2016): 308 học sinh.\n• Khóa 23 (2014 – 2017): 307 học sinh.\n• Khóa 24 (2015 – 2018): 331 học sinh.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('k-11', 'Khóa 11 (2002 – 2005)', '308 học sinh', ['Niên khóa: 2002 – 2005', 'Sĩ số toàn khóa: 308 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-12', 'Khóa 12 (2003 – 2006)', '317 học sinh', ['Niên khóa: 2003 – 2006', 'Sĩ số toàn khóa: 317 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-13', 'Khóa 13 (2004 – 2007)', '336 học sinh', ['Niên khóa: 2004 – 2007', 'Sĩ số toàn khóa: 336 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-14', 'Khóa 14 (2005 – 2008)', '322 học sinh', ['Niên khóa: 2005 – 2008', 'Sĩ số toàn khóa: 322 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-15', 'Khóa 15 (2006 – 2009)', '288 học sinh', ['Niên khóa: 2006 – 2009', 'Sĩ số toàn khóa: 288 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-16', 'Khóa 16 (2007 – 2010)', '291 học sinh', ['Niên khóa: 2007 – 2010', 'Sĩ số toàn khóa: 291 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-17', 'Khóa 17 (2008 – 2011)', '312 học sinh', ['Niên khóa: 2008 – 2011', 'Sĩ số toàn khóa: 312 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-18', 'Khóa 18 (2009 – 2012)', '278 học sinh', ['Niên khóa: 2009 – 2012', 'Sĩ số toàn khóa: 278 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-19', 'Khóa 19 (2010 – 2013)', '305 học sinh', ['Niên khóa: 2010 – 2013', 'Sĩ số toàn khóa: 305 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-20', 'Khóa 20 (2011 – 2014)', '314 học sinh', ['Niên khóa: 2011 – 2014', 'Sĩ số toàn khóa: 314 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-21', 'Khóa 21 (2012 – 2015)', '322 học sinh', ['Niên khóa: 2012 – 2015', 'Sĩ số toàn khóa: 322 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-22', 'Khóa 22 (2013 – 2016)', '308 học sinh', ['Niên khóa: 2013 – 2016', 'Sĩ số toàn khóa: 308 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-23', 'Khóa 23 (2014 – 2017)', '307 học sinh', ['Niên khóa: 2014 – 2017', 'Sĩ số toàn khóa: 307 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-24', 'Khóa 24 (2015 – 2018)', '331 học sinh', ['Niên khóa: 2015 – 2018', 'Sĩ số toàn khóa: 331 học sinh'], 'fa-user-graduate')
+                ]
+              },
+              {
+                id: 'sec-3-3',
+                title: '3.3. Giai đoạn phát triển quy mô cao (Khóa 25 – Khóa 34: 2016 – 2028)',
+                subtitle: 'Quy mô đạt mức 325 – 384 học sinh/khóa',
+                icon: 'fa-layer-group',
+                coverImage: '',
+                content: '• Khóa 25 (2016 – 2019): 325 học sinh.\n• Khóa 26 (2017 – 2020): 341 học sinh.\n• Khóa 27 (2018 – 2021): 373 học sinh.\n• Khóa 28 (2019 – 2022): 370 học sinh.\n• Khóa 29 (2020 – 2023): 376 học sinh.\n• Khóa 30 (2021 – 2024): 370 học sinh.\n• Khóa 31 (2022 – 2025): 380 học sinh.\n• Khóa 32 (2023 – 2026): 384 học sinh.\n• Khóa 33 (2024 – 2027): 381 học sinh.\n• Khóa 34 (2025 – 2028): 384 học sinh (11 lớp chuyên: Toán 1, Toán 2, Tin, Lí, Hóa, Sinh, Văn, Sử, Địa, Anh 1, Anh 2).',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('k-25', 'Khóa 25 (2016 – 2019)', '325 học sinh', ['Niên khóa: 2016 – 2019', 'Sĩ số toàn khóa: 325 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-26', 'Khóa 26 (2017 – 2020)', '341 học sinh', ['Niên khóa: 2017 – 2020', 'Sĩ số toàn khóa: 341 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-27', 'Khóa 27 (2018 – 2021)', '373 học sinh', ['Niên khóa: 2018 – 2021', 'Sĩ số toàn khóa: 373 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-28', 'Khóa 28 (2019 – 2022)', '370 học sinh', ['Niên khóa: 2019 – 2022', 'Sĩ số toàn khóa: 370 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-29', 'Khóa 29 (2020 – 2023)', '376 học sinh', ['Niên khóa: 2020 – 2023', 'Sĩ số toàn khóa: 376 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-30', 'Khóa 30 (2021 – 2024)', '370 học sinh', ['Niên khóa: 2021 – 2024', 'Sĩ số toàn khóa: 370 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-31', 'Khóa 31 (2022 – 2025)', '380 học sinh', ['Niên khóa: 2022 – 2025', 'Sĩ số toàn khóa: 380 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-32', 'Khóa 32 (2023 – 2026)', '384 học sinh', ['Niên khóa: 2023 – 2026', 'Sĩ số toàn khóa: 384 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-33', 'Khóa 33 (2024 – 2027)', '381 học sinh', ['Niên khóa: 2024 – 2027', 'Sĩ số toàn khóa: 381 học sinh'], 'fa-user-graduate'),
+                  makePersonNode('k-34', 'Khóa 34 (2025 – 2028)', '384 học sinh | 11 lớp chuyên', ['Niên khóa: 2025 – 2028', 'Sĩ số toàn khóa: 384 học sinh', 'Các lớp chuyên: Toán 1, Toán 2, Tin, Lí, Hóa, Sinh, Văn, Sử, Địa, Anh 1, Anh 2'], 'fa-user-graduate')
+                ]
+              }
+            ]
+          },
+
+          // ==================== MỤC 4 ====================
+          {
+            id: 'sec-4',
+            title: '4. Thành Tích Đào Tạo & Thi Đua',
+            subtitle: 'Bảng vàng Quốc tế, Quốc gia, KHKT, Olympia & Cờ thi đua',
+            icon: 'fa-trophy',
+            coverImage: '',
+            content: 'Với truyền thống dạy tốt – học tốt, thầy và trò Trường THPT Chuyên Sơn La đã gặt hái những thành tích rực rỡ trên đấu trường Olympic Quốc tế, Châu Á, Kỳ thi Học sinh giỏi Quốc gia, Khoa học kỹ thuật, Đường lên đỉnh Olympia và vinh dự đón nhận Huân chương Lao động hạng Ba cùng nhiều Cờ thi đua của Chính phủ.',
+            images: [],
+            attachments: [],
+            children: [
+              {
+                id: 'sec-4-1',
+                title: '4.1. Thành tích học sinh giỏi quốc tế',
+                subtitle: '05 Huy chương Olympic Vật lí Châu Á & Quốc tế',
+                icon: 'fa-medal',
+                coverImage: '',
+                content: '• 01 Huy chương Bạc Olympic Vật lí Châu Á.\n• 01 Huy chương Vàng Olympic Vật lí Châu Á.\n• 02 Huy chương Vàng Olympic Vật lí Quốc tế.\n• 01 Huy chương Bạc Vật lí thế giới.',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-4-2',
+                title: '4.2. Kết quả thi học sinh giỏi cấp tỉnh & cấp quốc gia',
+                subtitle: '350 giải Quốc gia — 2.849 giải Cấp tỉnh',
+                icon: 'fa-award',
+                coverImage: '',
+                content: '• Cấp quốc gia (tổng 350 giải): 02 giải Nhất, 30 giải Nhì, 124 giải Ba, 194 giải Khuyến khích.\n• Cấp tỉnh (tổng 2.849 giải): 282 giải Nhất, 805 giải Nhì, 841 giải Ba, 921 giải Khuyến khích.',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-4-3',
+                title: '4.3. Kết quả thi khoa học kỹ thuật (KHKT) cấp tỉnh & quốc gia',
+                subtitle: '06 giải Quốc gia — 43 giải Cấp tỉnh',
+                icon: 'fa-microscope',
+                coverImage: '',
+                content: '• Cấp quốc gia (tổng 6 giải): 01 giải Nhất, 01 giải Nhì, 02 giải Ba, 02 giải Khuyến khích (cùng các dự án triển vọng).\n• Cấp tỉnh (tổng 43 giải): 13 giải Nhất, 13 giải Nhì, 11 giải Ba, 06 giải Khuyến khích.',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-4-4',
+                title: '4.4. Kết quả thi Olympia tiêu biểu & thể thao – GDQP',
+                subtitle: 'Cầu truyền hình Chung kết năm Olympia & 71 giải Thể thao - QPAN',
+                icon: 'fa-trophy',
+                coverImage: '',
+                content: '• Olympia tiêu biểu:\n  - Nguyễn Bích Vân (năm học 1999 – 2000): Giải Nhì quý 1 Đường lên đỉnh Olympia.\n  - Bùi Anh Đức (năm học 2022 – 2023): Giải Ba chung kết năm Đường lên đỉnh Olympia.\n• Thể thao & QPAN: Tổng 71 giải (20 giải Nhất, 20 giải Nhì, 18 giải Ba, 32 giải Khuyến khích).\n• Thành tích nổi bật toàn quốc: Em Nguyễn Thành Trung (lớp 12A2) đạt Huy chương Bạc môn Cầu lông tại Hội khỏe Phù Đổng toàn quốc năm 2024 tại Hải Phòng.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('oly-1', 'Nguyễn Bích Vân', 'Giải Nhì Quý 1 — Đường lên đỉnh Olympia (1999 – 2000)', ['Gương mặt tiêu biểu của Trường THPT Chuyên Sơn La tại sân chơi trí tuệ Đường lên đỉnh Olympia năm đầu tiên (1999 – 2000), xuất sắc giành Giải Nhì Quý 1.'], 'fa-star'),
+                  makePersonNode('oly-2', 'Bùi Anh Đức', 'Giải Ba Chung kết năm — Đường lên đỉnh Olympia (2022 – 2023)', ['Mang cầu truyền hình trực tiếp Chung kết năm Đường lên đỉnh Olympia lần đầu tiên về với tỉnh Sơn La (năm học 2022 – 2023) và xuất sắc đạt Giải Ba chung cuộc.'], 'fa-trophy'),
+                  makePersonNode('tt-1', 'Nguyễn Thành Trung (Lớp 12A2)', 'Huy chương Bạc Cầu lông — HKPĐ Toàn quốc 2024', ['Xuất sắc giành Huy chương Bạc môn Cầu lông tại Hội khỏe Phù Đổng toàn quốc lần thứ X năm 2024 tổ chức tại Hải Phòng.'], 'fa-medal')
+                ]
+              },
+              {
+                id: 'sec-4-5',
+                title: '4.5. Thành tích chung của nhà trường & cờ thi đua',
+                subtitle: 'Huân chương Lao động hạng Ba & 06 Cờ thi đua Chính phủ',
+                icon: 'fa-flag',
+                coverImage: '',
+                content: '• Huân chương: Huân chương Lao động hạng Ba (năm 2012).\n• Cờ thi đua:\n  - 03 Cờ Đơn vị dẫn đầu phong trào thi đua khối THPT của UBND tỉnh (các năm 2004, 2008, 2023).\n  - 03 Cờ thi đua Đơn vị xuất sắc dẫn đầu của Chính phủ (các năm 2011, 2021, 2025).\n  - Cờ thi đua của Chính phủ các năm học: 2010–2011, 2020–2021, 2023–2024.\n  - 01 Cờ thi đua của Bộ Giáo dục và Đào tạo (năm 2017).\n• Bằng khen & danh hiệu khác: 14 lần đạt danh hiệu Tập thể Lao động xuất sắc; 33 giấy khen cấp Sở, Ngành; 35 Bằng khen cấp Tỉnh, Bộ; 01 Bằng khen của Thủ tướng Chính phủ (năm 2006).',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-4-6',
+                title: '4.6. Thành tích của các tổ chức đoàn thể',
+                subtitle: 'Đảng bộ, Công đoàn, Đoàn Thanh niên & Hội Khuyến học',
+                icon: 'fa-people-group',
+                coverImage: '',
+                content: '• Đảng bộ trường: 03 Bằng khen của BCH Đảng bộ tỉnh Sơn La; 01 Cờ thi đua Tổ chức cơ sở Đảng đạt trong sạch, vững mạnh tiêu biểu.\n• Công đoàn trường: 14 Bằng khen về thành tích xuất sắc trong phong trào thi đua và hoạt động Công đoàn; Cờ thi đua Công đoàn cơ sở xuất sắc dẫn đầu khối sự nghiệp.\n• Đoàn trường: 04 Bằng khen của Trung ương Đoàn TNCS Hồ Chí Minh; 01 Cờ thi đua đơn vị 3 năm liền dẫn đầu khối THPT; 01 Cờ thi đua cơ sở Đoàn vững mạnh 5 năm liền của Trung ương Đoàn.\n• Hội Khuyến học trường: 06 Bằng khen của Trung ương Hội Khuyến học Việt Nam; 04 Giấy khen của Hội Khuyến học tỉnh Sơn La.',
+                images: [],
+                attachments: [],
+                children: []
+              },
+              {
+                id: 'sec-4-7',
+                title: '4.7. Thành tích của cán bộ, giáo viên',
+                subtitle: '03 Nhà giáo Ưu tú & Các danh hiệu cao quý',
+                icon: 'fa-chalkboard-user',
+                coverImage: '',
+                content: '• 03 Nhà giáo Ưu tú:\n  - Cô Phạm Thanh Hà (Tổ trưởng tổ Ngữ văn, phong tặng năm 2008).\n  - Cô Trần La Giang (Phó Hiệu trưởng, phong tặng năm 2014).\n  - Thầy Ngô Quang Tuấn (Tổ trưởng tổ Lí - Sinh - CN, phong tặng năm 2021).\n• Các danh hiệu & khen thưởng khác: Nhiều cán bộ, giáo viên được tặng thưởng Bằng khen của Thủ tướng Chính phủ, Bằng khen của Bộ GD&ĐT, Bằng khen của UBND tỉnh và danh hiệu Chiến sĩ thi đua cấp tỉnh, cấp cơ sở qua các năm học.',
+                images: [],
+                attachments: [],
+                children: [
+                  makePersonNode('ngut-1', 'NGƯT Phạm Thanh Hà', 'Nhà giáo Ưu tú (2008) — Tổ trưởng tổ Ngữ văn', ['Danh hiệu: Nhà giáo Ưu tú (phong tặng năm 2008).', 'Chức vụ: Tổ trưởng tổ Ngữ văn Trường THPT Chuyên Sơn La.', 'Từng giữ chức vụ Bí thư Đoàn trường (2001 – 2002).'], 'fa-award'),
+                  makePersonNode('ngut-2', 'NGƯT Trần La Giang', 'Nhà giáo Ưu tú (2014) — Nguyên Hiệu trưởng', ['Danh hiệu: Nhà giáo Ưu tú (phong tặng năm 2014 khi đang giữ chức vụ Phó Hiệu trưởng).', 'Sau đó giữ chức vụ Hiệu trưởng (2015 – 2023) và Bí thư Đảng bộ nhà trường.'], 'fa-award'),
+                  makePersonNode('ngut-3', 'NGƯT Ngô Quang Tuấn', 'Nhà giáo Ưu tú (2021) — Tổ trưởng tổ Lí - Thiết bị', ['Danh hiệu: Nhà giáo Ưu tú (phong tặng năm 2021 khi đang giữ chức vụ Tổ trưởng tổ Lí - Sinh - CN).', 'Hiện nay là Tổ trưởng Tổ Lí – Thiết bị Trường THPT Chuyên Sơn La.'], 'fa-award')
+                ]
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    // ==================== TRẠNG THÁI ỨNG DỤNG & LỊCH SỬ UNDO ====================
+    let appState = null;
+    let currentView = 'home'; // 'home' hoặc id của folder bất kỳ
+    let isEditMode = false;
+    let undoStack = [];
+    const MAX_UNDO = 30;
+    let pendingAttachmentData = null;
+
+    // Khởi tạo dữ liệu từ localStorage hoặc nạp dữ liệu gốc
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState = JSON.parse(saved);
+        } else {
+          appState = getInitialData();
+        }
+      } catch (e) {
+        console.error('Lỗi đọc localStorage:', e);
+        appState = getInitialData();
+      }
+    }
+
+    // Đẩy bản sao trạng thái hiện tại vào Undo Stack trước khi thay đổi
+    function pushUndoSnapshot() {
+      try {
+        const snapshot = JSON.stringify(appState);
+        undoStack.push(snapshot);
+        if (undoStack.length > MAX_UNDO) {
+          undoStack.shift();
+        }
+        updateUndoUI();
+      } catch (e) {
+        console.warn('Không thể lưu snapshot undo:', e);
+      }
+    }
+
+    // Quay lại bước trước (Undo)
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      const prevJSON = undoStack.pop();
+      appState = JSON.parse(prevJSON);
+      updateUndoUI();
+      // Kiểm tra nếu folder đang xem vừa bị khôi phục hoặc không còn tồn tại
+      if (currentView !== 'home' && !findFolderById(currentView, appState.folders)) {
+        currentView = 'home';
+      }
+      renderAll();
+      saveToLocalStorage(false);
+      showToast('Đã hoàn tác thao tác vừa rồi!', 'fa-rotate-left');
+    }
+
+    function updateUndoUI() {
+      const btn = document.getElementById('undoBtn');
+      const badge = document.getElementById('undoCountBadge');
+      if (btn) btn.disabled = undoStack.length === 0;
+      if (badge) badge.textContent = undoStack.length;
+    }
+
+    // Lưu vào localStorage
+    function saveToLocalStorage(notify = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (notify) {
+          showToast('Đã lưu toàn bộ dữ liệu thành công!', 'fa-circle-check');
+        }
+      } catch (e) {
+        showToast('Bộ nhớ trình duyệt đầy! Hãy xuất file sao lưu (.json) hoặc giảm dung lượng ảnh.', 'fa-triangle-exclamation');
+      }
+    }
+
+    // Bật / Tắt chế độ chỉnh sửa
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const banner = document.getElementById('editModeBanner');
+      const label = document.getElementById('editModeLabel');
+      const btn = document.getElementById('toggleEditBtn');
+
+      if (isEditMode) {
+        banner.classList.remove('hidden');
+        label.textContent = 'Đang sửa';
+        btn.classList.add('!bg-gold-500', '!text-royal-950', '!border-gold-600');
+      } else {
+        banner.classList.add('hidden');
+        label.textContent = 'Chỉnh sửa';
+        btn.classList.remove('!bg-gold-500', '!text-royal-950', '!border-gold-600');
+      }
+      renderAll();
+    }
+
+    // ==================== CÁC HÀM TÌM KIẾM TRÊN CÂY THƯ MỤC VÔ HẠN ====================
+    function findFolderById(id, list) {
+      for (const item of list) {
+        if (item.id === id) return item;
+        if (item.children && item.children.length > 0) {
+          const found = findFolderById(id, item.children);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    // Tìm đường dẫn Breadcrumb từ gốc đến thư mục hiện tại
+    function findFolderPath(id, list, path = []) {
+      for (const item of list) {
+        const nextPath = [...path, item];
+        if (item.id === id) return nextPath;
+        if (item.children && item.children.length > 0) {
+          const found = findFolderPath(id, item.children, nextPath);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    // Xóa thư mục ở bất kỳ cấp độ nào
+    function deleteFolderRecursive(id, list) {
+      const idx = list.findIndex(item => item.id === id);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        return true;
+      }
+      for (const item of list) {
+        if (item.children && deleteFolderRecursive(id, item.children)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    // Điều hướng chuyển trang (Home hoặc thư mục bất kỳ)
+    function navigateTo(viewId) {
+      currentView = viewId;
+      document.getElementById('mobileNavDrawer').classList.add('hidden');
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobileNavDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // ==================== RENDER GIAO DIỆN CHÍNH ====================
+    function renderAll() {
+      renderHeaderLogos();
+      renderNavigationMenu();
+      renderFooterLinks();
+      if (currentView === 'home') {
+        renderHomeView();
+      } else {
+        const folder = findFolderById(currentView, appState.folders);
+        if (folder) {
+          renderFolderView(folder);
+        } else {
+          currentView = 'home';
+          renderHomeView();
+        }
+      }
+    }
+
+    // Render Logo chính & danh sách Logo phụ trên Header
+    function renderHeaderLogos() {
+      document.getElementById('mainLogoImg').src = appState.mainLogo || DEFAULT_MAIN_LOGO;
+      document.getElementById('footerLogoImg').src = appState.mainLogo || DEFAULT_MAIN_LOGO;
+
+      const subContainer = document.getElementById('subLogosContainer');
+      subContainer.innerHTML = appState.subLogos.map(logo => `
+        <div class="relative group w-9 h-9 rounded-full bg-white p-0.5 border border-gold-400 shadow-sm flex items-center justify-center overflow-hidden" title="${escapeHtml(logo.title)}">
+          <img src="${logo.url}" alt="${escapeHtml(logo.title)}" class="w-full h-full object-contain rounded-full" />
+        </div>
+      `).join('');
+    }
+
+    // Render Menu đa cấp đệ quy (Hover chỉ hiện tiêu đề mục con gọn gàng)
+    function buildDesktopSubMenu(children) {
+      if (!children || children.length === 0) return '';
+      return `
+        <ul class="sub-dropdown absolute left-full top-0 ml-1 w-64 bg-white text-slate-800 rounded-xl shadow-2xl border border-slate-200 py-1.5">
+          ${children.map(child => {
+            const hasGrandChildren = child.children && child.children.length > 0;
+            return `
+              <li class="sub-dropdown-wrapper">
+                <button onclick="navigateTo('${child.id}')" class="w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-royal-50 hover:text-royal-900 flex items-center justify-between gap-2 transition">
+                  <span class="truncate">${escapeHtml(child.title)}</span>
+                  ${hasGrandChildren ? '<i class="fa-solid fa-chevron-right text-[10px] text-slate-400 shrink-0"></i>' : ''}
+                </button>
+                ${hasGrandChildren ? buildDesktopSubMenu(child.children) : ''}
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      `;
+    }
+
+    function renderNavigationMenu() {
+      const desktopMenu = document.getElementById('desktopNavMenu');
+      const isHomeActive = currentView === 'home';
+
+      let desktopHtml = `
+        <li>
+          <button onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 ${isHomeActive ? 'bg-royal-800 text-white font-bold shadow-xs' : 'text-royal-950 hover:bg-white hover:text-royal-800'}">
+            <i class="fa-solid fa-house text-xs ${isHomeActive ? 'text-gold-400' : 'text-royal-800'}"></i> Trang chủ
+          </button>
+        </li>
+      `;
+
+      const activePath = currentView !== 'home' ? (findFolderPath(currentView, appState.folders) || []) : [];
+      const activeRootId = activePath.length > 0 ? activePath[0].id : null;
+
+      appState.folders.forEach(folder => {
+        const hasChildren = folder.children && folder.children.length > 0;
+        const isActive = folder.id === activeRootId;
+
+        desktopHtml += `
+          <li class="nav-item-wrapper">
+            <button onclick="navigateTo('${folder.id}')" class="px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 ${isActive ? 'bg-royal-800 text-white font-bold shadow-xs' : 'text-royal-950 hover:bg-white hover:text-royal-800'}">
+              <span>${escapeHtml(folder.title)}</span>
+              ${hasChildren ? '<i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>' : ''}
+            </button>
+            ${hasChildren ? `
+              <ul class="nav-dropdown absolute left-0 top-full mt-1 w-72 bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200 py-1.5">
+                ${folder.children.map(sub => {
+                  const hasSubChildren = sub.children && sub.children.length > 0;
+                  return `
+                    <li class="sub-dropdown-wrapper">
+                      <button onclick="navigateTo('${sub.id}')" class="w-full text-left px-4 py-2.5 text-xs font-medium hover:bg-royal-50 hover:text-royal-800 flex items-center justify-between gap-2 transition">
+                        <span class="line-clamp-2">${escapeHtml(sub.title)}</span>
+                        ${hasSubChildren ? '<i class="fa-solid fa-chevron-right text-[10px] text-slate-400 shrink-0"></i>' : ''}
+                      </button>
+                      ${hasSubChildren ? buildDesktopSubMenu(sub.children) : ''}
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+            ` : ''}
+          </li>
+        `;
+      });
+
+      desktopMenu.innerHTML = desktopHtml;
+
+      // Render Mobile Menu đệ quy gọn gàng trên nền sáng
+      const mobileMenu = document.getElementById('mobileNavMenu');
+      let mobileHtml = `
+        <button onclick="navigateTo('home')" class="w-full text-left px-3 py-2 rounded-xl font-semibold ${isHomeActive ? 'bg-royal-800 text-white' : 'text-royal-950 hover:bg-royal-50'}">
+          <i class="fa-solid fa-house mr-2 ${isHomeActive ? 'text-gold-400' : 'text-royal-800'}"></i> Trang chủ
+        </button>
+      `;
+
+      function buildMobileTree(nodes, depth = 0) {
+        return nodes.map(node => `
+          <div style="padding-left: ${depth * 14}px">
+            <button onclick="navigateTo('${node.id}')" class="w-full text-left px-3 py-2 rounded-xl text-xs ${currentView === node.id ? 'bg-royal-800 text-white font-bold' : 'text-slate-700 hover:bg-royal-50'} flex items-center gap-2">
+              <i class="fa-solid ${depth === 0 ? 'fa-folder' : 'fa-angle-right'} text-[10px] ${currentView === node.id ? 'text-gold-400' : 'text-gold-600'}"></i>
+              <span class="truncate">${escapeHtml(node.title)}</span>
+            </button>
+            ${node.children && node.children.length > 0 ? buildMobileTree(node.children, depth + 1) : ''}
+          </div>
+        `).join('');
+      }
+
+      mobileHtml += buildMobileTree(appState.folders);
+      mobileMenu.innerHTML = mobileHtml;
+    }
+
+    function renderFooterLinks() {
+      const footerLinks = document.getElementById('footerQuickLinks');
+      footerLinks.innerHTML = appState.folders.map(f => `
+        <li>
+          <button onclick="navigateTo('${f.id}')" class="hover:text-royal-800 font-medium transition text-left flex items-center gap-1.5">
+            <i class="fa-solid fa-chevron-right text-[9px] text-gold-600"></i>
+            <span>${escapeHtml(f.title)}</span>
+          </button>
+        </li>
+      `).join('');
+    }
+
+    // ==================== RENDER TRANG CHỦ SÁNG SỦA, THOÁNG MẮT (PHONG CÁCH KỶ YẾU 60 NĂM) ====================
+    function renderHomeView() {
+      const home = appState.home;
+      const main = document.getElementById('mainContentArea');
+
+      const heroBgStyle = home.heroBg
+        ? `background-image: linear-gradient(to bottom, rgba(19, 42, 70, 0.04), rgba(19, 42, 70, 0.24)), url('${home.heroBg}'); background-size: cover; background-position: center;`
+        : '';
+
+      // Lấy các mốc lịch sử tiêu biểu từ Mục 1 để trình bày dải Timeline trên trang chủ
+      const historySection = appState.folders[0];
+      const timelineMilestones = historySection && historySection.children ? historySection.children : [];
+
+      main.innerHTML = `
+        <!-- HERO BANNER SÁNG SỦA, TRANG TRỌNG (Lấy cảm hứng 60nam.thptlienha.edu.vn) -->
+        <section style="${heroBgStyle}" class="relative bg-[#f8f6f0] text-royal-950 hero-pattern border-b border-gold-200 overflow-hidden">
+          <!-- Nút '+' tinh tế ở góc phải trên để thay đổi ảnh nền Hero -->
+          <button onclick="openImageModal('heroBg', null)" title="Thay đổi ảnh nền Banner Trang chủ" class="corner-plus-btn absolute top-4 right-4 z-20">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+
+          <!-- Nút sửa nội dung trang chủ -->
+          <button onclick="openHomeEditModal()" title="Chỉnh sửa lời giới thiệu & tiêu đề trang chủ" class="corner-plus-btn absolute top-4 right-13 z-20 ${isEditMode ? '!bg-gold-500 !text-royal-950' : ''}">
+            <i class="fa-solid fa-pen text-[11px]"></i>
+          </button>
+
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-16 sm:pb-20 text-center relative z-10">
+            <!-- Huy hiệu kỷ niệm viền vàng đồng trên nền trắng kem -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold-500/70 text-gold-700 text-xs sm:text-sm font-bold tracking-wider uppercase mb-5 shadow-xs">
+              <i class="fa-solid fa-award text-gold-600 text-xs"></i>
+              <span>${escapeHtml(home.badge)}</span>
+              <i class="fa-solid fa-award text-gold-600 text-xs"></i>
+            </div>
+
+            <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-royal-950 mb-4">
+              ${escapeHtml(home.title)}
+            </h2>
+
+            <p class="font-serif italic text-lg sm:text-2xl text-gold-700 font-bold mb-5">
+              ${escapeHtml(home.subtitle)}
+            </p>
+
+            <!-- Đường phân cách trang trí vàng đồng -->
+            <div class="flex items-center justify-center gap-3 mb-6">
+              <span class="h-[1.5px] w-14 bg-gold-500 rounded-full"></span>
+              <i class="fa-solid fa-diamond text-[10px] text-gold-600"></i>
+              <span class="h-[1.5px] w-14 bg-gold-500 rounded-full"></span>
+            </div>
+
+            <p class="max-w-3xl mx-auto text-sm sm:text-base text-slate-700 leading-relaxed mb-8 bg-white/95 rounded-2xl px-5 py-3 border border-slate-200/80 shadow-2xs">
+              ${escapeHtml(home.intro)}
+            </p>
+
+            <!-- Các nút CTA điều hướng nhanh tới các chuyên mục lớn -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+              ${appState.folders.map((f, index) => `
+                <button onclick="navigateTo('${f.id}')" class="${index === 0 ? 'bg-royal-800 hover:bg-royal-900 text-white font-bold shadow-md' : 'bg-white hover:bg-royal-50 text-royal-950 border border-slate-200 hover:border-royal-800 font-semibold shadow-xs'} px-5 py-2.5 rounded-2xl text-xs sm:text-sm transition flex items-center gap-2">
+                  <i class="fa-solid ${f.icon || 'fa-folder-open'} ${index === 0 ? 'text-gold-400' : 'text-royal-800'}"></i>
+                  <span>${escapeHtml(f.title)}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Dải thẻ thống kê con số nổi bật kiểu Kỷ yếu nhà trường -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto">
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gold-200 shadow-card">
+                <div class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-800">1995 – Nay</div>
+                <div class="text-xs font-semibold text-gold-700 uppercase tracking-wide mt-1">Hành trình 30+ năm</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Đạt Chuẩn Quốc gia mức độ 2</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gold-200 shadow-card">
+                <div class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-800">34 Khóa</div>
+                <div class="text-xs font-semibold text-gold-700 uppercase tracking-wide mt-1">Thế hệ học sinh</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Từ Khóa 1 (1992) đến Khóa 34</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gold-200 shadow-card">
+                <div class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-800">350+ Giải</div>
+                <div class="text-xs font-semibold text-gold-700 uppercase tracking-wide mt-1">Học sinh giỏi Quốc gia</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">& 2.849 giải HSG cấp Tỉnh</p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 sm:p-5 border border-gold-200 shadow-card">
+                <div class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-800">05 Huy chương</div>
+                <div class="text-xs font-semibold text-gold-700 uppercase tracking-wide mt-1">Olympic Quốc tế & Châu Á</div>
+                <p class="text-[11px] text-slate-500 mt-0.5">Huân chương Lao động hạng Ba</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 1: KHÁM PHÁ CHUYÊN MỤC PHÒNG TRUYỀN THỐNG (NỀN KEM ẤM #f8f6f0) -->
+        <section class="bg-[#f8f6f0] py-14 border-b border-slate-200/70">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-end justify-between mb-7">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-gold-600 mb-1">Không gian lưu trữ số</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-950">Các Chuyên Mục Lịch Sử & Tư Liệu</h3>
+              </div>
+              <button onclick="openFolderModal(null)" title="Thêm chuyên mục mới" class="corner-plus-btn">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              ${appState.folders.map(f => `
+                <div onclick="navigateTo('${f.id}')" class="group bg-white rounded-2xl p-6 border border-[#c3d5e5] hover:border-gold-500 shadow-card hover:shadow-soft transition-all duration-200 cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                  <div>
+                    <div class="w-12 h-12 rounded-2xl bg-[#eef4f7] border border-[#c3d5e5] text-royal-800 group-hover:bg-royal-800 group-hover:text-white flex items-center justify-center text-lg mb-5 shadow-2xs transition">
+                      <i class="fa-solid ${f.icon || 'fa-folder-open'}"></i>
+                    </div>
+                    <h4 class="font-serif font-bold text-lg text-royal-950 group-hover:text-royal-800 mb-2 leading-snug">
+                      ${escapeHtml(f.title)}
+                    </h4>
+                    <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                      ${escapeHtml(f.subtitle || '')}
+                    </p>
+                  </div>
+                  <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-royal-800">
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#eef4f7] text-royal-900">${f.children ? f.children.length : 0} mục con</span>
+                    <span class="group-hover:translate-x-1 transition text-gold-700 flex items-center gap-1">
+                      Xem chi tiết <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                    </span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: DÒNG CHẢY LỊCH SỬ & CÁC GIAI ĐOẠN PHÁT TRIỂN (NỀN XÁM XANH NHẠT #eef4f7) -->
+        ${timelineMilestones.length > 0 ? `
+          <section class="bg-[#eef4f7] py-12 border-b border-slate-200/80">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+                <div>
+                  <span class="inline-block text-xs font-bold uppercase tracking-widest text-royal-800 mb-1">Dấu ấn qua từng thời kỳ</span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-950">Chặng Đường Hình Thành & Phát Triển</h3>
+                </div>
+                <button onclick="navigateTo('${historySection.id}')" class="text-xs font-bold text-royal-800 hover:text-royal-950 flex items-center gap-1.5 self-start sm:self-auto">
+                  <span>Xem toàn bộ lịch sử</span>
+                  <i class="fa-solid fa-arrow-right text-gold-600"></i>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${timelineMilestones.map((m, idx) => `
+                  <div onclick="navigateTo('${m.id}')" class="group bg-white rounded-2xl p-5 border border-[#c3d5e5] hover:border-royal-800 shadow-2xs hover:shadow-card transition cursor-pointer flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="px-2.5 py-1 rounded-lg bg-gold-100 text-gold-700 font-bold text-[11px]">
+                          Giai đoạn 0${idx + 1}
+                        </span>
+                        <i class="fa-solid ${m.icon || 'fa-landmark'} text-royal-800/75 group-hover:text-royal-800"></i>
+                      </div>
+                      <h4 class="font-serif font-bold text-base text-royal-950 group-hover:text-royal-800 mb-1.5 line-clamp-2">
+                        ${escapeHtml(m.title)}
+                      </h4>
+                      <p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(m.subtitle || '')}</p>
+                    </div>
+                    <div class="mt-4 pt-2.5 border-t border-slate-100 text-[11px] font-semibold text-royal-800 flex items-center justify-between">
+                      <span>Mở hồ sơ giai đoạn</span>
+                      <i class="fa-solid fa-chevron-right text-[10px] text-gold-600 group-hover:translate-x-1 transition"></i>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <!-- SECTION 3: THƯ VIỆN ẢNH KỶ YẾU & TƯ LIỆU NỔI BẬT (NỀN KEM ẤM #f8f6f0, ẢNH RÕ NÉT KHÔNG LỚP MỜ) -->
+        <section class="bg-[#f8f6f0] py-12">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="bg-[#eef4f7] rounded-3xl p-6 sm:p-8 border border-[#c3d5e5] shadow-card relative">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-widest text-gold-700">Khoảnh khắc đáng nhớ</span>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-royal-950 mt-0.5">Hình Ảnh Truyền Thống Tiêu Biểu</h3>
+                </div>
+                <!-- Nút '+' tinh tế ở góc -->
+                <button onclick="openImageModal('homeGallery', null)" title="Thêm ảnh vào thư viện trang chủ" class="corner-plus-btn">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+
+              ${home.gallery && home.gallery.length > 0 ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                  ${home.gallery.map((img, idx) => {
+                    const isDiagram = /sodo|so-do|poster|bang|bieu-do|chart/i.test((img.caption || '') + ' ' + (img.url || ''));
+                    const imgClass = isDiagram ? 'tradition-diagram-img' : 'tradition-photo-img';
+                    return `
+                      <figure class="tradition-photo-card relative">
+                        <div class="tradition-photo-frame">
+                          <img src="${img.url}" alt="${escapeHtml(img.caption || '')}" onclick="openLightbox('${img.url}', '${escapeHtml(img.caption || '')}')" class="${imgClass} cursor-pointer" onerror="this.src='https://placehold.co/600x400/eef4f7/132A46?text=Tu+Lieu+Chuyen+Son+La'" />
+                          ${isEditMode ? `
+                            <button onclick="deleteHomeGalleryImage(${idx})" title="Xóa ảnh này" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shadow hover:bg-red-700 z-10">
+                              <i class="fa-solid fa-trash"></i>
+                            </button>
+                          ` : ''}
+                        </div>
+                        ${img.caption ? `
+                          <figcaption class="tradition-caption-bar">
+                            ${escapeHtml(img.caption)}
+                          </figcaption>
+                        ` : ''}
+                      </figure>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <p class="text-xs text-slate-500 italic text-center py-8">Chưa có hình ảnh nổi bật. Bấm dấu '+' ở góc trên bên phải để thêm ảnh.</p>
+              `}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // ==================== RENDER TRANG THƯ MỤC / MỤC CON SÁNG SỦA (FOLDER VIEW) ====================
+    function renderFolderView(folder) {
+      const main = document.getElementById('mainContentArea');
+      const path = findFolderPath(folder.id, appState.folders) || [folder];
+      const formattedContent = formatContentHtml(folder.content || '');
+
+      main.innerHTML = `
+        <!-- Thanh điều hướng Breadcrumb sáng thanh lịch -->
+        <div class="bg-pastel/80 border-b border-slate-200/80">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <nav class="flex items-center flex-wrap gap-1.5 text-slate-600">
+              <button onclick="navigateTo('home')" class="hover:text-royal-800 font-medium flex items-center gap-1">
+                <i class="fa-solid fa-house text-royal-800"></i> Trang chủ
+              </button>
+              ${path.map((node, i) => `
+                <i class="fa-solid fa-chevron-right text-[9px] text-slate-400"></i>
+                <button onclick="navigateTo('${node.id}')" class="${i === path.length - 1 ? 'font-bold text-royal-950' : 'hover:text-royal-800'}">
+                  ${escapeHtml(node.title)}
+                </button>
+              `).join('')}
+            </nav>
+
+            ${path.length > 1 ? `
+              <button onclick="navigateTo('${path[path.length - 2].id}')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-royal-50 text-royal-900 font-semibold flex items-center gap-1.5 shadow-2xs">
+                <i class="fa-solid fa-arrow-left text-[10px] text-gold-600"></i> Quay lại mục cha
+              </button>
+            ` : `
+              <button onclick="navigateTo('home')" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-royal-50 text-royal-900 font-semibold flex items-center gap-1.5 shadow-2xs">
+                <i class="fa-solid fa-arrow-left text-[10px] text-gold-600"></i> Về Trang chủ
+              </button>
+            `}
+          </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+          
+          <!-- THẺ THÔNG TIN CHÍNH CỦA THƯ MỤC / NHÂN VẬT / CỘT MỐC (NỀN SÁNG TRANG TRỌNG) -->
+          <section class="bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden relative">
+            <!-- Dải tiêu đề trên nền kem - xanh pastel thanh lịch -->
+            <div class="bg-gradient-to-r from-[#FFFDF9] via-cream to-pastel text-royal-950 px-6 py-6 sm:px-8 sm:py-7 border-b border-gold-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start sm:items-center gap-4">
+                ${folder.coverImage ? `
+                  <img src="${folder.coverImage}" alt="${escapeHtml(folder.title)}" onclick="openLightbox('${folder.coverImage}', '${escapeHtml(folder.title)}')" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-gold-500 shadow-sm shrink-0 cursor-pointer bg-white" />
+                ` : `
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border-2 border-gold-400 text-royal-800 flex items-center justify-center text-2xl shrink-0 shadow-2xs">
+                    <i class="fa-solid ${folder.icon || 'fa-folder-open'}"></i>
+                  </div>
+                `}
+                <div>
+                  ${folder.subtitle ? `<span class="inline-block px-3 py-0.5 rounded-full bg-gold-100 border border-gold-300 text-gold-700 text-xs font-bold mb-1.5">${escapeHtml(folder.subtitle)}</span>` : ''}
+                  <h2 class="font-serif text-xl sm:text-3xl font-extrabold text-royal-950 leading-snug">
+                    ${escapeHtml(folder.title)}
+                  </h2>
+                </div>
+              </div>
+
+              <!-- Công cụ chỉnh sửa / xóa thư mục này -->
+              <div class="flex items-center gap-2 self-end sm:self-center">
+                <button onclick="openFolderModal('${folder.id}', true)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-royal-50 text-royal-900 border border-slate-200 hover:border-royal-800 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition" title="Chỉnh sửa thông tin & ảnh mục này">
+                  <i class="fa-solid fa-pen text-gold-600"></i>
+                  <span>Sửa thông tin</span>
+                </button>
+                ${isEditMode ? `
+                  <button onclick="confirmDeleteFolder('${folder.id}')" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition" title="Xóa thư mục này">
+                    <i class="fa-solid fa-trash"></i>
+                    <span>Xóa</span>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <!-- Nội dung văn bản chi tiết -->
+            <div class="p-6 sm:p-8 bg-white">
+              ${formattedContent ? `
+                <div class="prose max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-2.5">
+                  ${formattedContent}
+                </div>
+              ` : `
+                <p class="text-sm text-slate-400 italic">Chưa có mô tả chi tiết cho mục này. Bấm "Sửa thông tin" để cập nhật nội dung.</p>
+              `}
+            </div>
+          </section>
+
+          <!-- DANH SÁCH THƯ MỤC CON / NHÂN VẬT / MỤC CHI TIẾT BÊN TRONG (LỒNG VÔ HẠN) -->
+          <section class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-card relative">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="font-serif text-lg sm:text-xl font-extrabold text-royal-950 flex items-center gap-2">
+                  <i class="fa-solid fa-folder-tree text-royal-800"></i>
+                  <span>Thư Mục Con & Hồ Sơ Chi Tiết (${folder.children ? folder.children.length : 0})</span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Bấm vào từng mục bên dưới để xem thông tin chi tiết, hình ảnh hoặc tạo thêm thư mục con bên trong</p>
+              </div>
+              <!-- Nút '+' tinh tế ở góc để tạo thư mục con vô hạn -->
+              <button onclick="openFolderModal('${folder.id}', false)" title="Thêm thư mục con / hồ sơ mới bên trong" class="corner-plus-btn">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            ${folder.children && folder.children.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${folder.children.map(child => `
+                  <div onclick="navigateTo('${child.id}')" class="group p-4 rounded-2xl border border-slate-200/90 hover:border-royal-800 bg-cream/60 hover:bg-pastel/70 transition cursor-pointer flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      ${child.coverImage ? `
+                        <img src="${child.coverImage}" alt="" class="w-11 h-11 rounded-full object-cover border-2 border-gold-500 shrink-0" />
+                      ` : `
+                        <div class="w-10 h-10 rounded-xl bg-white border border-royal-100 text-royal-800 group-hover:bg-royal-800 group-hover:text-white flex items-center justify-center text-sm shrink-0 shadow-2xs transition">
+                          <i class="fa-solid ${child.icon || 'fa-folder'}"></i>
+                        </div>
+                      `}
+                      <div class="min-w-0">
+                        <h4 class="font-bold text-sm text-royal-950 group-hover:text-royal-800 truncate">
+                          ${escapeHtml(child.title)}
+                        </h4>
+                        ${child.subtitle ? `<p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(child.subtitle)}</p>` : ''}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      ${child.children && child.children.length > 0 ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-royal-100 text-royal-900 font-bold">${child.children.length}</span>` : ''}
+                      <i class="fa-solid fa-chevron-right text-xs text-gold-600 group-hover:translate-x-0.5 transition"></i>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <div class="text-center py-7 border border-dashed border-slate-200 rounded-2xl bg-cream/50">
+                <p class="text-xs text-slate-500">Chưa có thư mục con bên trong. Bấm nút <strong>+</strong> ở góc trên bên phải để tạo mới.</p>
+              </div>
+            `}
+          </section>
+
+          <!-- KHU VỰC HÌNH ẢNH TƯ LIỆU & TỆP ĐÍNH KÈM KHÔNG GIỚI HẠN -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Thư viện ảnh tư liệu của thư mục -->
+            <section class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-card relative">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-extrabold text-royal-950 flex items-center gap-2">
+                  <i class="fa-solid fa-images text-royal-800"></i>
+                  <span>Ảnh Tư Liệu (${folder.images ? folder.images.length : 0})</span>
+                </h3>
+                <!-- Nút '+' tinh tế ở góc -->
+                <button onclick="openImageModal('folderImage', '${folder.id}')" title="Thêm ảnh tư liệu vào mục này" class="corner-plus-btn">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+
+              ${folder.images && folder.images.length > 0 ? `
+                <div class="grid grid-cols-2 gap-3.5">
+                  ${folder.images.map((img, idx) => {
+                    const isDiagram = /sodo|so-do|poster|bang|bieu-do|chart/i.test((img.caption || '') + ' ' + (img.url || ''));
+                    const imgClass = isDiagram ? 'tradition-diagram-img' : 'tradition-photo-img';
+                    return `
+                      <figure class="tradition-photo-card relative !p-1.5">
+                        <div class="tradition-photo-frame !aspect-[4/3]">
+                          <img src="${img.url}" alt="${escapeHtml(img.caption || '')}" onclick="openLightbox('${img.url}', '${escapeHtml(img.caption || '')}')" class="${imgClass} cursor-pointer" />
+                          ${isEditMode ? `
+                            <button onclick="deleteFolderImage('${folder.id}', ${idx})" class="absolute top-2 right-2 w-6 h-6 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center shadow z-10">
+                              <i class="fa-solid fa-trash"></i>
+                            </button>
+                          ` : ''}
+                        </div>
+                        ${img.caption ? `
+                          <figcaption class="tradition-caption-bar !text-[11px] !mt-1.5 !py-1">
+                            ${escapeHtml(img.caption)}
+                          </figcaption>
+                        ` : ''}
+                      </figure>
+                    `;
+                  }).join('')}
+                </div>
+              ` : `
+                <div class="text-center py-8 border border-dashed border-slate-200 rounded-2xl bg-cream/50">
+                  <i class="fa-regular fa-image text-2xl text-slate-300 mb-1"></i>
+                  <p class="text-xs text-slate-400">Chưa có ảnh tư liệu. Bấm dấu <strong>+</strong> ở góc để thêm ảnh.</p>
+                </div>
+              `}
+            </section>
+
+            <!-- Tệp đính kèm không giới hạn (PDF, DOCX, XLSX, tư liệu...) -->
+            <section class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-card relative">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-extrabold text-royal-950 flex items-center gap-2">
+                  <i class="fa-solid fa-paperclip text-royal-800"></i>
+                  <span>Tệp Đính Kèm (${folder.attachments ? folder.attachments.length : 0})</span>
+                </h3>
+                <!-- Nút '+' tinh tế ở góc -->
+                <button onclick="openAttachmentModal('${folder.id}')" title="Đính kèm thêm tệp mới (Không giới hạn)" class="corner-plus-btn">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+
+              ${folder.attachments && folder.attachments.length > 0 ? `
+                <ul class="space-y-2.5">
+                  ${folder.attachments.map((att, idx) => `
+                    <li class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200/90 bg-cream/60 hover:bg-pastel/60 transition">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-royal-50 border border-royal-100 text-royal-800 flex items-center justify-center text-xs shrink-0">
+                          <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div class="min-w-0">
+                          <p class="text-xs font-bold text-royal-950 truncate">${escapeHtml(att.name)}</p>
+                          <p class="text-[10px] text-slate-500">${escapeHtml(att.size || 'Tài liệu đính kèm')}</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <a href="${att.url}" download="${escapeHtml(att.name)}" target="_blank" class="px-3 py-1.5 rounded-xl bg-royal-800 text-white hover:bg-royal-900 text-[11px] font-semibold flex items-center gap-1 shadow-2xs">
+                          <i class="fa-solid fa-download text-gold-400"></i> Tải về
+                        </a>
+                        ${isEditMode ? `
+                          <button onclick="deleteFolderAttachment('${folder.id}', ${idx})" class="w-7 h-7 rounded-xl bg-red-100 text-red-600 hover:bg-red-200 flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                          </button>
+                        ` : ''}
+                      </div>
+                    </li>
+                  `).join('')}
+                </ul>
+              ` : `
+                <div class="text-center py-8 border border-dashed border-slate-200 rounded-2xl bg-cream/50">
+                  <i class="fa-regular fa-file-pdf text-2xl text-slate-300 mb-1"></i>
+                  <p class="text-xs text-slate-400">Chưa có tệp đính kèm. Bấm dấu <strong>+</strong> ở góc để thêm file không giới hạn.</p>
+                </div>
+              `}
+            </section>
+
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== XỬ LÝ FORM THÊM / SỬA THƯ MỤC ====================
+    function openFolderModal(targetId, isEditing = false) {
+      const modal = document.getElementById('folderModal');
+      const titleEl = document.getElementById('folderModalTitle');
+      document.getElementById('folderForm').reset();
+
+      if (isEditing && targetId) {
+        const folder = findFolderById(targetId, appState.folders);
+        if (!folder) return;
+        titleEl.textContent = 'Chỉnh Sửa Thông Tin Mục';
+        document.getElementById('folderEditId').value = folder.id;
+        document.getElementById('folderParentId').value = '';
+        document.getElementById('folderTitleInput').value = folder.title || '';
+        document.getElementById('folderSubtitleInput').value = folder.subtitle || '';
+        document.getElementById('folderIconInput').value = folder.icon || 'fa-folder-open';
+        document.getElementById('folderCoverInput').value = folder.coverImage || '';
+        document.getElementById('folderContentInput').value = folder.content || '';
+      } else {
+        titleEl.textContent = targetId ? 'Thêm Thư Mục Con / Hồ Sơ Mới' : 'Thêm Thư Mục Chính Trên Menu';
+        document.getElementById('folderEditId').value = '';
+        document.getElementById('folderParentId').value = targetId || '';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function handleSaveFolder(e) {
+      e.preventDefault();
+      pushUndoSnapshot();
+
+      const editId = document.getElementById('folderEditId').value;
+      const parentId = document.getElementById('folderParentId').value;
+      const title = document.getElementById('folderTitleInput').value.trim();
+      const subtitle = document.getElementById('folderSubtitleInput').value.trim();
+      const icon = document.getElementById('folderIconInput').value;
+      const coverImage = document.getElementById('folderCoverInput').value.trim();
+      const content = document.getElementById('folderContentInput').value;
+
+      if (editId) {
+        const folder = findFolderById(editId, appState.folders);
+        if (folder) {
+          folder.title = title;
+          folder.subtitle = subtitle;
+          folder.icon = icon;
+          folder.coverImage = coverImage;
+          folder.content = content;
+        }
+        showToast('Đã cập nhật thông tin thành công!');
+      } else {
+        const newNode = {
+          id: 'node-' + Date.now(),
+          title,
+          subtitle,
+          icon,
+          coverImage,
+          content,
+          images: [],
+          attachments: [],
+          children: []
+        };
+        if (parentId) {
+          const parent = findFolderById(parentId, appState.folders);
+          if (parent) {
+            parent.children = parent.children || [];
+            parent.children.push(newNode);
+          }
+        } else {
+          appState.folders.push(newNode);
+        }
+        showToast('Đã tạo thư mục mới!');
+      }
+
+      closeModal('folderModal');
+      saveToLocalStorage(false);
+      renderAll();
+    }
+
+    function confirmDeleteFolder(folderId) {
+      const folder = findFolderById(folderId, appState.folders);
+      if (!folder) return;
+      openConfirmDialog(
+        'Xác nhận xóa thư mục?',
+        `Bạn có chắc muốn xóa "${folder.title}" và toàn bộ thư mục con bên trong? (Nếu lỡ xóa, bạn vẫn có thể bấm nút "Quay lại" trên thanh công cụ để khôi phục).`,
+        () => {
+          pushUndoSnapshot();
+          const path = findFolderPath(folderId, appState.folders);
+          const parentId = path && path.length > 1 ? path[path.length - 2].id : 'home';
+          deleteFolderRecursive(folderId, appState.folders);
+          currentView = parentId;
+          saveToLocalStorage(false);
+          renderAll();
+          showToast('Đã xóa mục. Bấm "Quay lại" nếu muốn khôi phục.', 'fa-trash');
+        }
+      );
+    }
+
+    // ==================== XỬ LÝ ẢNH & LOGO ====================
+    function openMainLogoModal() {
+      openImageModal('mainLogo', null);
+    }
+
+    function openImageModal(targetType, folderId) {
+      const modal = document.getElementById('imageModal');
+      const titleEl = document.getElementById('imageModalTitle');
+      const captionGroup = document.getElementById('imageCaptionGroup');
+      document.getElementById('imageTargetType').value = targetType;
+      document.getElementById('imageTargetFolderId').value = folderId || '';
+      document.getElementById('imageUrlInput').value = '';
+      document.getElementById('imageCaptionInput').value = '';
+      document.getElementById('imagePreviewBox').classList.add('hidden');
+      document.getElementById('imagePreviewBox').innerHTML = '';
+
+      if (targetType === 'mainLogo') {
+        titleEl.textContent = 'Thay Đổi Logo Chính Nhà Trường';
+        captionGroup.classList.add('hidden');
+      } else if (targetType === 'heroBg') {
+        titleEl.textContent = 'Thay Đổi Ảnh Nền Banner Trang Chủ';
+        captionGroup.classList.add('hidden');
+      } else {
+        titleEl.textContent = 'Thêm Hình Ảnh Tư Liệu';
+        captionGroup.classList.remove('hidden');
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function handleSaveImage(e) {
+      e.preventDefault();
+      pushUndoSnapshot();
+
+      const targetType = document.getElementById('imageTargetType').value;
+      const folderId = document.getElementById('imageTargetFolderId').value;
+      const url = document.getElementById('imageUrlInput').value.trim();
+      const caption = document.getElementById('imageCaptionInput').value.trim();
+
+      if (!url) return;
+
+      if (targetType === 'mainLogo') {
+        appState.mainLogo = url;
+        showToast('Đã cập nhật Logo chính!');
+      } else if (targetType === 'heroBg') {
+        appState.home.heroBg = url;
+        showToast('Đã cập nhật ảnh nền Trang chủ!');
+      } else if (targetType === 'homeGallery') {
+        appState.home.gallery = appState.home.gallery || [];
+        appState.home.gallery.unshift({ id: 'hg-' + Date.now(), url, caption });
+        showToast('Đã thêm ảnh vào Trang chủ!');
+      } else if (targetType === 'folderImage' && folderId) {
+        const folder = findFolderById(folderId, appState.folders);
+        if (folder) {
+          folder.images = folder.images || [];
+          folder.images.push({ id: 'img-' + Date.now(), url, caption });
+          showToast('Đã thêm ảnh tư liệu vào thư mục!');
+        }
+      }
+
+      closeModal('imageModal');
+      saveToLocalStorage(false);
+      renderAll();
+    }
+
+    function deleteHomeGalleryImage(idx) {
+      pushUndoSnapshot();
+      appState.home.gallery.splice(idx, 1);
+      saveToLocalStorage(false);
+      renderAll();
+      showToast('Đã xóa ảnh khỏi trang chủ.');
+    }
+
+    function deleteFolderImage(folderId, idx) {
+      const folder = findFolderById(folderId, appState.folders);
+      if (!folder) return;
+      pushUndoSnapshot();
+      folder.images.splice(idx, 1);
+      saveToLocalStorage(false);
+      renderAll();
+      showToast('Đã xóa ảnh tư liệu.');
+    }
+
+    // ==================== XỬ LÝ LOGO CON (SUB-LOGOS) ====================
+    function openAddSubLogoModal() {
+      renderSubLogosInModal();
+      document.getElementById('subLogoModal').classList.remove('hidden');
+    }
+
+    function renderSubLogosInModal() {
+      const container = document.getElementById('subLogoListInModal');
+      if (appState.subLogos.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 italic">Chưa có logo phụ nào.</p>';
+        return;
+      }
+      container.innerHTML = appState.subLogos.map((logo, idx) => `
+        <div class="flex items-center justify-between gap-2 p-2 rounded-xl border border-slate-200 bg-slate-50">
+          <div class="flex items-center gap-2 min-w-0">
+            <img src="${logo.url}" class="w-8 h-8 rounded-full object-contain bg-white border border-slate-300 shrink-0" />
+            <span class="text-xs font-medium text-slate-700 truncate">${escapeHtml(logo.title)}</span>
+          </div>
+          <button onclick="deleteSubLogo(${idx})" class="w-6 h-6 rounded-lg bg-red-100 text-red-600 hover:bg-red-200 flex items-center justify-center text-xs shrink-0" title="Xóa logo này">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleAddSubLogo(e) {
+      e.preventDefault();
+      const title = document.getElementById('subLogoTitleInput').value.trim();
+      const url = document.getElementById('subLogoUrlInput').value.trim();
+      if (!title || !url) return;
+
+      pushUndoSnapshot();
+      appState.subLogos.push({ id: 'sublogo-' + Date.now(), title, url });
+      document.getElementById('subLogoTitleInput').value = '';
+      document.getElementById('subLogoUrlInput').value = '';
+      renderSubLogosInModal();
+      saveToLocalStorage(false);
+      renderHeaderLogos();
+      showToast('Đã thêm biểu trưng / logo con!');
+    }
+
+    function deleteSubLogo(idx) {
+      pushUndoSnapshot();
+      appState.subLogos.splice(idx, 1);
+      renderSubLogosInModal();
+      saveToLocalStorage(false);
+      renderHeaderLogos();
+      showToast('Đã xóa logo phụ.');
+    }
+
+    // ==================== XỬ LÝ TỆP ĐÍNH KÈM KHÔNG GIỚI HẠN ====================
+    function openAttachmentModal(folderId) {
+      pendingAttachmentData = null;
+      document.getElementById('attachFolderId').value = folderId;
+      document.getElementById('attachFileRawInput').value = '';
+      document.getElementById('attachNameInput').value = '';
+      document.getElementById('attachUrlInput').value = '';
+      document.getElementById('fileAttachModal').classList.remove('hidden');
+    }
+
+    function handleSelectAttachmentFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('attachNameInput').value = file.name;
+      const sizeKB = Math.round(file.size / 1024);
+      const sizeText = sizeKB > 1024 ? (sizeKB / 1024).toFixed(2) + ' MB' : sizeKB + ' KB';
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        pendingAttachmentData = {
+          url: evt.target.result,
+          size: sizeText
+        };
+        document.getElementById('attachUrlInput').value = '[Tệp đã nạp từ máy tính: ' + sizeText + ']';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveAttachment(e) {
+      e.preventDefault();
+      const folderId = document.getElementById('attachFolderId').value;
+      const name = document.getElementById('attachNameInput').value.trim();
+      const rawUrl = document.getElementById('attachUrlInput').value.trim();
+      const folder = findFolderById(folderId, appState.folders);
+      if (!folder || !name) return;
+
+      const finalUrl = pendingAttachmentData ? pendingAttachmentData.url : (rawUrl || '#');
+      const finalSize = pendingAttachmentData ? pendingAttachmentData.size : 'Liên kết tài liệu';
+
+      pushUndoSnapshot();
+      folder.attachments = folder.attachments || [];
+      folder.attachments.push({
+        id: 'att-' + Date.now(),
+        name,
+        url: finalUrl,
+        size: finalSize
+      });
+
+      closeModal('fileAttachModal');
+      saveToLocalStorage(false);
+      renderAll();
+      showToast('Đã đính kèm tệp tư liệu!');
+    }
+
+    function deleteFolderAttachment(folderId, idx) {
+      const folder = findFolderById(folderId, appState.folders);
+      if (!folder) return;
+      pushUndoSnapshot();
+      folder.attachments.splice(idx, 1);
+      saveToLocalStorage(false);
+      renderAll();
+      showToast('Đã gỡ tệp đính kèm.');
+    }
+
+    // ==================== CHỈNH SỬA TRANG CHỦ ====================
+    function openHomeEditModal() {
+      document.getElementById('homeBadgeInput').value = appState.home.badge;
+      document.getElementById('homeTitleInput').value = appState.home.title;
+      document.getElementById('homeSubtitleInput').value = appState.home.subtitle;
+      document.getElementById('homeIntroInput').value = appState.home.intro;
+      document.getElementById('homeEditModal').classList.remove('hidden');
+    }
+
+    function handleSaveHomeInfo(e) {
+      e.preventDefault();
+      pushUndoSnapshot();
+      appState.home.badge = document.getElementById('homeBadgeInput').value.trim();
+      appState.home.title = document.getElementById('homeTitleInput').value.trim();
+      appState.home.subtitle = document.getElementById('homeSubtitleInput').value.trim();
+      appState.home.intro = document.getElementById('homeIntroInput').value.trim();
+
+      closeModal('homeEditModal');
+      saveToLocalStorage(false);
+      renderAll();
+      showToast('Đã cập nhật nội dung Trang chủ!');
+    }
+
+    // ==================== NÉN ẢNH TẢI LÊN & TIỆN ÍCH ====================
+    function handleCompressImageUpload(event, targetInputId, previewBoxId = null) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1000;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById(targetInputId).value = compressedDataUrl;
+
+          if (previewBoxId) {
+            const box = document.getElementById(previewBoxId);
+            box.classList.remove('hidden');
+            box.innerHTML = `<img src="${compressedDataUrl}" class="max-h-36 object-contain" />`;
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleFileToInput(event, inputId) {
+      handleCompressImageUpload(event, inputId);
+    }
+
+    // Xuất / Nhập sao lưu JSON
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `TruyenThong_THPTChuyenSonLa_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất tệp sao lưu JSON!');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.folders && parsed.home) {
+            pushUndoSnapshot();
+            appState = parsed;
+            currentView = 'home';
+            saveToLocalStorage(false);
+            renderAll();
+            showToast('Đã khôi phục dữ liệu từ tệp sao lưu!');
+          } else {
+            showToast('Tệp JSON không đúng định dạng dữ liệu!', 'fa-triangle-exclamation');
+          }
+        } catch (err) {
+          showToast('Lỗi đọc tệp sao lưu!', 'fa-triangle-exclamation');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetDefault() {
+      openConfirmDialog(
+        'Khôi phục dữ liệu gốc ban đầu?',
+        'Thao tác này sẽ đưa toàn bộ nội dung về trạng thái mặc định ban đầu của Trường THPT Chuyên Sơn La.',
+        () => {
+          pushUndoSnapshot();
+          appState = getInitialData();
+          currentView = 'home';
+          saveToLocalStorage(false);
+          renderAll();
+          showToast('Đã khôi phục dữ liệu gốc!');
+        }
+      );
+    }
+
+    // Lightbox phóng to ảnh
+    function openLightbox(url, caption) {
+      document.getElementById('lightboxImg').src = url;
+      const capEl = document.getElementById('lightboxCaption');
+      if (caption) {
+        capEl.textContent = caption;
+        capEl.classList.remove('hidden');
+      } else {
+        capEl.classList.add('hidden');
+      }
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openConfirmDialog(title, msg, onConfirm) {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMsg').textContent = msg;
+      const okBtn = document.getElementById('confirmModalOkBtn');
+      okBtn.onclick = function() {
+        closeModal('confirmModal');
+        onConfirm();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(message, iconClass = 'fa-circle-check') {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').className = `fa-solid ${iconClass} text-gold-400`;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Định dạng văn bản xuống dòng & gạch đầu dòng thành HTML đẹp mắt
+    function formatContentHtml(text) {
+      if (!text) return '';
+      return text.split('\n').map(line => {
+        const trimmed = line.trim();
+        if (!trimmed) return '';
+        if (trimmed.startsWith('•')) {
+          return `<div class="flex items-start gap-2.5 pl-1"><span class="text-gold-600 font-bold mt-0.5">•</span><span>${escapeHtml(trimmed.substring(1).trim())}</span></div>`;
+        }
+        if (trimmed.startsWith('-')) {
+          return `<div class="flex items-start gap-2.5 pl-6 text-slate-600"><span class="text-royal-700 font-bold">–</span><span>${escapeHtml(trimmed.substring(1).trim())}</span></div>`;
+        }
+        return `<p>${escapeHtml(trimmed)}</p>`;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Khởi chạy ứng dụng khi tải xong trang
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      updateUndoUI();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
